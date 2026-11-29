@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>臺灣轉譯站</title>
+<meta name="description" content="開放共編的臺灣學專題百科：不只記錄臺灣是什麼，更詮釋臺灣意味著什麼。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f3ec; --surface:#fffdf9; --ink:#1f2a2b; --muted:#5b6667;
+  --line:#e2dacb; --accent:#1d6b5f; --accent-soft:#dcece7; --warm:#b5532f; --warm-soft:#f5e3d9;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141b1b; --surface:#1c2525; --ink:#e9ece8; --muted:#a3adab;
+    --line:#2f3b3a; --accent:#6cc3b1; --accent-soft:#1f3632; --warm:#e8916d; --warm-soft:#3a2720;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141b1b; --surface:#1c2525; --ink:#e9ece8; --muted:#a3adab;
+  --line:#2f3b3a; --accent:#6cc3b1; --accent-soft:#1f3632; --warm:#e8916d; --warm-soft:#3a2720;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC",sans-serif;line-height:1.8;font-size:17px}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header.top{border-bottom:1px solid var(--line);background:var(--surface)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.brand{font-family:"Noto Serif TC",serif;font-weight:900;font-size:20px;text-decoration:none;color:var(--ink);letter-spacing:.08em}
+nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-size:15px}
+nav a:first-child{margin-left:0}
+nav a:hover{color:var(--accent)}
+.hero{padding:88px 0 72px}
+.eyebrow{color:var(--warm);font-weight:700;letter-spacing:.2em;font-size:14px}
+h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(40px,8vw,76px);line-height:1.15;margin:12px 0 20px;letter-spacing:.04em}
+.lead{font-size:clamp(18px,2.4vw,22px);color:var(--muted);max-width:720px;margin:0}
+.lead strong{color:var(--ink)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;border:1.5px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--bg)}
+.btn.ghost{color:var(--accent)}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-family:"Noto Serif TC",serif;font-size:clamp(26px,4vw,36px);margin:0 0 8px;letter-spacing:.04em}
+.sub{color:var(--muted);margin:0 0 32px;max-width:720px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.layers{display:grid;gap:0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.layer{padding:26px 24px;display:grid;grid-template-columns:150px 1fr;gap:20px}
+.layer.top{background:var(--warm-soft)}
+.layer.base{background:var(--accent-soft)}
+.layer .tag{font-family:"Noto Serif TC",serif;font-weight:900;font-size:22px}
+.layer.top .tag{color:var(--warm)}
+.layer.base .tag{color:var(--accent)}
+.layer small{display:block;font-family:"Noto Sans TC",sans-serif;font-weight:500;font-size:13px;color:var(--muted)}
+.layer ul{margin:0;padding-left:18px}
+.arrow{text-align:center;font-size:14px;color:var(--muted);background:var(--surface);padding:8px;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.principle .num{font-family:"Noto Serif TC",serif;font-weight:900;font-size:30px;color:var(--accent);line-height:1}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:15.5px}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:var(--bg)}
+tr:last-child td{border-bottom:none}
+td.hl{color:var(--accent);font-weight:700}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:500;font-size:15px}
+.step.end{border-color:var(--warm);color:var(--warm)}
+.flow .sep{color:var(--muted)}
+.phase{border-left:3px solid var(--accent);padding:4px 0 4px 18px;margin-bottom:22px}
+.phase b{display:block}
+.phase span{color:var(--muted);font-size:15.5px}
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:640px){
+  nav{display:none}
+  .layer{grid-template-columns:1fr;gap:8px}
+  .hero{padding:56px 0 48px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">臺灣轉譯站</a>
+    <nav>
+      <a href="#concept">設計概念</a>
+      <a href="#principles">編輯原則</a>
+      <a href="#how">如何共編</a>
+      <a href="#roadmap">發展階段</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap hero">
+  <div class="eyebrow">TAIWAN TRANSLATION HUB</div>
+  <h1>臺灣轉譯站</h1>
+  <p class="lead">一部由所有人共同編寫的臺灣學線上百科。<br>不只記錄臺灣<strong>是什麼</strong>，更詮釋臺灣<strong>意味著什麼</strong>。</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/janicekokomihu/taiwan-translation-hub/tree/main/articles">閱讀專題文章</a>
+    <a class="btn ghost" href="https://github.com/janicekokomihu/taiwan-translation-hub/blob/main/CONTRIBUTING.md">參與編輯</a>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>為什麼需要「轉譯」</h2>
+    <p class="sub">臺灣學的研究成果豐碩，卻多半停留在彼此隔絕的地方。「轉譯」指的不是翻譯語言，而是把專業知識轉換成公眾能理解、能使用、能對話的形式，同時保留它的證據基礎。</p>
+    <div class="grid g3">
+      <div class="card"><h3>學術論文</h3><p>嚴謹有據，但術語密集、門檻高，讀者有限。</p></div>
+      <div class="card"><h3>線上百科</h3><p>開放共編，但要求中立、禁止原創詮釋，難以說明「為什麼重要」。</p></div>
+      <div class="card"><h3>新聞與社群</h3><p>傳播快速，但片段化、缺少出處，容易被簡化或操作。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="concept">
+  <div class="wrap">
+    <h2>核心設計：雙層知識架構</h2>
+    <p class="sub">開放共編與「有觀點的詮釋」看似矛盾。我們把內容分成兩層，各自適用不同規則，讓讀者分得清哪些是事實、哪些是詮釋。</p>
+    <div class="layers">
+      <div class="layer top">
+        <div class="tag">專題文章<small>詮釋層・意味著什麼</small></div>
+        <ul>
+          <li>有主筆署名，有明確論點與立場聲明</li>
+          <li>社群可提出修訂、補充與反方觀點</li>
+          <li>每篇附「論點地圖」與「延伸對話」</li>
+        </ul>
+      </div>
+      <div class="arrow">▲ 專題引用知識卡作為事實依據</div>
+      <div class="layer base">
+        <div class="tag">知識卡<small>事實層・是什麼</small></div>
+        <ul>
+          <li>人物、事件、地點、概念、文獻的短條目</li>
+          <li>中立、可驗證，所有人共同編寫</li>
+          <li>可被多篇專題重複引用，成為共同的事實底座</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>定位：允許詮釋的維基百科</h2>
+    <p class="sub">借用維基百科「人人可編、版本可溯、來源可查」的原理，加上學術刊物「作者提出論點」的精神。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>維基百科</th><th>學術期刊</th><th>臺灣轉譯站</th></tr></thead>
+        <tbody>
+          <tr><td>誰能寫</td><td>所有人</td><td>專業研究者</td><td class="hl">所有人（主筆＋共編）</td></tr>
+          <tr><td>能否有觀點</td><td>否，須中立</td><td>是，作者負責</td><td class="hl">是，但須標明立場並並陳他說</td></tr>
+          <tr><td>原創詮釋</td><td>禁止</td><td>鼓勵</td><td class="hl">鼓勵，但須有據可查</td></tr>
+          <tr><td>修訂方式</td><td>持續共編</td><td>出版後固定</td><td class="hl">持續共編＋版本存檔</td></tr>
+          <tr><td>品質把關</td><td>社群</td><td>同儕審查</td><td class="hl">社群審閱＋領域顧問</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="principles">
+  <div class="wrap">
+    <h2>編輯原則</h2>
+    <p class="sub">延伸自維基百科的三大方針，為「詮釋」重新設計。</p>
+    <div class="grid g4">
+      <div class="card principle"><div class="num">可詮釋</div><p>歡迎原創觀點與解讀，但詮釋與事實須清楚區分。</p></div>
+      <div class="card principle"><div class="num">須有據</div><p>每個事實性陳述都要能追到可查證的出處。</p></div>
+      <div class="card principle"><div class="num">要透明</div><p>可以有立場，但要說出來，並列出主要的不同看法。</p></div>
+      <div class="card principle"><div class="num">容多聲</div><p>同一主題可有多篇觀點不同的專題並存、彼此回應。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>如何共編</h2>
+    <p class="sub">錯字、出處、事實錯誤，任何人都能直接修正；涉及論點的修改，與主筆討論取得共識。若無共識，歡迎另寫回應文章——我們不覆蓋不同的聲音，而是讓它們並陳。</p>
+    <div class="flow">
+      <span class="step">提案</span><span class="sep">→</span>
+      <span class="step">草稿</span><span class="sep">→</span>
+      <span class="step">社群審閱</span><span class="sep">→</span>
+      <span class="step">刊出</span><span class="sep">→</span>
+      <span class="step">持續共修</span><span class="sep">→</span>
+      <span class="step end">精選</span>
+    </div>
+    <div class="grid g3" style="margin-top:28px">
+      <div class="card"><h3>內容分類</h3><p>歷史與記憶・族群與語言・宗教與民俗・文學與藝術・政治與國際・地方與空間・產業與科技・自然與環境・日常生活</p></div>
+      <div class="card"><h3>社群角色</h3><p>讀者・編者・主筆・審閱者・領域顧問。重大規則以公開討論、社群共識決定。</p></div>
+      <div class="card"><h3>多語書寫</h3><p>以臺灣華語為主，鼓勵臺灣台語、客語、原住民族語與英語版本。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <h2>發展階段</h2>
+    <p class="sub">從零成本、完全透明的 GitHub 起步。內容皆為純文字，未來搬遷到任何系統都不會被綁死。</p>
+    <div class="phase"><b>第一階段・原型</b><span>建立規則、範本與首批專題｜GitHub＋Markdown＋GitHub Pages</span></div>
+    <div class="phase"><b>第二階段・網站化</b><span>分類瀏覽、全文搜尋、知識卡互連｜靜態網站框架，內容仍存於 Git</span></div>
+    <div class="phase"><b>第三階段・低門檻編輯</b><span>不會 Git 的人也能在網頁上直接編輯與討論</span></div>
+    <div class="phase"><b>第四階段・生態系</b><span>與學校、地方文史團體、研究機構合作，提供開放 API 與教案</span></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    文字內容採用 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a> 授權。
+    完整設計概念請見 <a href="https://github.com/janicekokomihu/taiwan-translation-hub#readme">專案說明</a>。
+  </div>
+</footer>
+</body>
+</html>
