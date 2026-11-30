@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Noto_Sans_TC, Noto_Serif_TC } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import ScrollReveal from "@/components/ScrollReveal";
 import "./globals.css";
 
 // 中文字型檔很大，preload: false 表示不在一開始就整包下載，用到時才載入
@@ -17,7 +18,11 @@ const serif = Noto_Serif_TC({
 });
 
 export const metadata: Metadata = {
-  title: "Taiwan Translation Hub｜臺灣轉譯站",
+  // default：首頁的標題；template：其他頁的標題，%s 會換成該頁自己設定的名稱
+  title: {
+    default: "Taiwan Translation Hub｜臺灣轉譯站",
+    template: "%s｜Taiwan Translation Hub",
+  },
   description:
     "An open, collaborative encyclopedia of Taiwan Studies: not only what Taiwan is, but what Taiwan means. 開放共編的臺灣學專題百科：不只記錄臺灣是什麼，更詮釋臺灣意味著什麼。",
 };
@@ -39,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         <SiteHeader />
+        <ScrollReveal />
         {children}
         <SiteFooter />
       </body>
