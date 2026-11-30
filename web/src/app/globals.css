@@ -798,6 +798,18 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
 .place-posts li{display:flex;align-items:center;gap:8px;font-size:15px}
 .place-posts a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .post-kind{flex:none}
+/* 行政區類型說明 */
+.type-list{margin:0;display:grid;gap:12px}
+.type-list dt{display:flex;align-items:baseline;gap:10px;font-weight:500}
+.type-count{font:500 28px/1 var(--font-display),sans-serif;min-width:30px;font-variant-numeric:tabular-nums}
+.type-list dd{margin:4px 0 0 40px;color:var(--ink-2);font-size:15px}
+.type-explain{border:1px solid var(--hair);border-radius:12px;background:var(--raised)}
+.type-explain summary{cursor:pointer;padding:10px 14px;font-weight:500;font-size:15px;list-style-position:inside}
+.type-explain summary:hover{color:var(--ink)}
+.type-explain p{margin:0;padding:0 14px 12px;color:var(--ink-2);font-size:15px}
+.highlights{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--ink)}
+.highlights li::marker{color:var(--muted)}
+
 .region-list{display:grid;gap:14px}
 .region-list ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .region-list a{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:9999px;border:1px solid var(--hair);background:var(--raised);text-decoration:none;font-size:14px;color:var(--ink-2)}

@@ -11,6 +11,10 @@ import { getPlaceCounts } from "@/lib/places-data";
 import {
   PLACES, PLACE_BY_SLUG, REGION_LABELS, REGION_ORDER, TYPE_LABELS, shortEn, wikiUrl, type Place,
 } from "@/content/places";
+import { HIGHLIGHTS, TYPE_INFO } from "@/content/place-notes";
+
+const ISSUES = "https://github.com/janicekokomihu/taiwan-translation-hub/issues/new";
+const TYPE_ORDER = ["municipality", "county", "city"] as const;
 
 export const metadata: Metadata = { title: "Explore the map · 地圖探索" };
 
@@ -60,6 +64,21 @@ async function Explorer({ searchParams }: { searchParams: PageProps<"/explore">[
             <span className="label"><T en="Pick a place" zh="選一個地方" /></span>
             <h2><T en="Where do you want to go?" zh="想去哪裡看看？" /></h2>
             <p className="muted"><T en="Tap a county or city on the map, or choose from the list." zh="點地圖上的縣市，或從下面的清單挑選。" /></p>
+            {/* 臺灣怎麼分區：三種行政區的意思 */}
+            <div className="place-section">
+              <span className="label"><T en="How Taiwan is divided · 22 in total" zh="臺灣怎麼分區・共 22 個" /></span>
+              <dl className="type-list">
+                {TYPE_ORDER.map((t) => (
+                  <div key={t}>
+                    <dt>
+                      <b className="type-count">{TYPE_INFO[t].count}</b>
+                      <T en={TYPE_INFO[t].plural[0]} zh={TYPE_INFO[t].plural[1]} />
+                    </dt>
+                    <dd><T en={TYPE_INFO[t].what[0]} zh={TYPE_INFO[t].what[1]} /></dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         )}
 
@@ -96,6 +115,7 @@ async function PlacePanel({ place, count }: { place: Place; count: number }) {
   const [typeEn, typeZh] = TYPE_LABELS[place.type];
   const [regionEn, regionZh] = REGION_LABELS[place.region];
   const shareTag = place.tags[0]; // 例如「臺南」
+  const highlights = HIGHLIGHTS[place.slug] ?? [];
 
   return (
     <div className="tile place-panel">
@@ -110,6 +130,26 @@ async function PlacePanel({ place, count }: { place: Place; count: number }) {
         <span aria-hidden="true"> · </span>
         <T en={typeEn} zh={typeZh} />
       </p>
+
+      {/* 「直轄市是什麼？」—— <details> 是原生的展開／收合元件，不需要 JavaScript */}
+      <details className="type-explain">
+        <summary><T en={`What is a ${typeEn.toLowerCase()}?`} zh={`什麼是「${typeZh}」？`} /></summary>
+        <p><T en={TYPE_INFO[place.type].what[0]} zh={TYPE_INFO[place.type].what[1]} /></p>
+      </details>
+
+      {/* 重點特色：編輯摘要，標示出處、開放指正 */}
+      {highlights.length > 0 && (
+        <div className="place-section">
+          <span className="label"><T en="Quick facts" zh="重點特色" /></span>
+          <ul className="highlights">
+            {highlights.map(([en, zh]) => <li key={en}><T en={en} zh={zh} /></li>)}
+          </ul>
+          <p className="fine">
+            <T en="Editor’s summary · source: Wikipedia (links below). " zh="編輯摘要・出處：維基百科（見下方連結）。" />
+            <a href={ISSUES} target="_blank" rel="noopener noreferrer"><T en="Spot an error?" zh="發現錯誤？" /></a>
+          </p>
+        </div>
+      )}
 
       <div className="actions">
         <a className="pill line" href={wikiUrl("zh", place.wikiZh)} target="_blank" rel="noopener noreferrer">維基百科（中文）↗</a>
