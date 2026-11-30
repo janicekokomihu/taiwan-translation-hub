@@ -1,27 +1,16 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Noto_Sans_TC, Space_Mono } from "next/font/google";
+import { Host_Grotesk, Instrument_Sans, Noto_Sans_TC } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ScrollReveal from "@/components/ScrollReveal";
 import "./globals.css";
 
-// 中文字型檔很大，preload: false 表示不在一開始就整包下載，用到時才載入
-const sans = Noto_Sans_TC({
-  weight: ["400", "500", "700", "900"],
-  variable: "--font-sans",
-  preload: false,
-});
-// 英文標題：粗胖、有個性的展示字型（variable font：一個檔案包含所有粗細）
-const display = Bricolage_Grotesque({
-  subsets: ["latin"],
-  variable: "--font-display",
-});
-// 貼紙、小標籤：打字機風格的等寬字
-const mono = Space_Mono({
-  weight: ["400", "700"],
-  subsets: ["latin"],
-  variable: "--font-mono",
-});
+// 標題字：Host Grotesk（variable font，一個檔案包含所有粗細）
+const display = Host_Grotesk({ subsets: ["latin"], variable: "--font-display" });
+// 內文字：Instrument Sans
+const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body" });
+// 中文：Noto Sans TC。字型檔很大，preload: false 表示用到時才下載
+const cjk = Noto_Sans_TC({ weight: ["400", "500", "700"], variable: "--font-cjk", preload: false });
 
 export const metadata: Metadata = {
   // default：首頁的標題；template：其他頁的標題，%s 會換成該頁自己設定的名稱
@@ -33,18 +22,30 @@ export const metadata: Metadata = {
     "An open, collaborative encyclopedia of Taiwan Studies: not only what Taiwan is, but what Taiwan means. 開放共編的臺灣學專題百科：不只記錄臺灣是什麼，更詮釋臺灣意味著什麼。",
 };
 
-// 在畫面出現「之前」執行：標記 JS 可用，並套用訪客上次選的語言（避免先閃一下英文）
+// 在畫面出現「之前」執行，避免先閃一下錯的語言或主題：
+// 1. 標記 JS 可用  2. 套用上次選的語言  3. 套用上次選的主題（沒選過就跟隨系統設定）
 const initScript = `
-document.documentElement.classList.add('js');
+var d = document.documentElement;
+d.classList.add('js');
 try {
-  var saved = localStorage.getItem('lang');
-  if (saved === 'en' || saved === 'zh-Hant-TW') document.documentElement.lang = saved;
+  var lang = localStorage.getItem('lang');
+  if (lang === 'en' || lang === 'zh-Hant-TW') d.lang = lang;
+  var theme = localStorage.getItem('theme');
+  if (theme !== 'light' && theme !== 'dark') {
+    theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  d.dataset.theme = theme;
 } catch (e) {}
 `;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} ${display.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      data-theme="light"
+      className={`${display.variable} ${body.variable} ${cjk.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: initScript }} />
       </head>

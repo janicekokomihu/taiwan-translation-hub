@@ -3,25 +3,33 @@ import Link from "next/link";
 import T from "./T";
 import NavLinks from "./NavLinks";
 import LangToggle from "./LangToggle";
+import ThemeToggle from "./ThemeToggle";
 import AuthLink from "./AuthLink";
 
+/** 頁首：上排品牌＋操作按鈕，下排滿版的主選單 */
 export default function SiteHeader() {
   return (
-    <header className="top">
-      <div className="wrap">
+    <header className="wrap site-header">
+      <div className="brandrow">
         {/* Link 是 Next.js 的連結元件：站內換頁不必重新載入整個網頁 */}
         <Link className="brand" href="/">
-          <T en="Taiwan Translation Hub" zh="臺灣轉譯站" />
+          <span className="mark" aria-hidden="true">轉</span>
+          <span lang="en">Taiwan Translation Hub <small>臺灣轉譯站</small></span>
+          <span lang="zh-Hant-TW">臺灣轉譯站 <small>Taiwan Translation Hub</small></span>
         </Link>
-        <NavLinks />
-        <div className="header-actions">
+        <div className="actions">
+          <ThemeToggle />
+          <LangToggle />
           {/* Suspense：查登入狀態的這一小塊稍後補上，其他部分先顯示 */}
-          <Suspense fallback={<span className="auth-link placeholder" aria-hidden="true" />}>
+          <Suspense fallback={<span className="pill line auth-placeholder" aria-hidden="true" />}>
             <AuthLink />
           </Suspense>
-          <LangToggle />
+          <Link className="pill dark hide-narrow" href="/contribute">
+            <T en="Start writing" zh="開始撰寫" />
+          </Link>
         </div>
       </div>
+      <NavLinks />
     </header>
   );
 }

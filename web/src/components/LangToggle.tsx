@@ -11,7 +11,7 @@ export default function LangToggle() {
   }
 
   return (
-    <button className="lang-toggle" type="button" onClick={toggle}>
+    <button className="pill quiet lang-toggle" type="button" onClick={toggle}>
       {/* 按鈕顯示「可以切換到」的語言，由 CSS 決定顯示哪一個 */}
       <span className="when-en">中文</span>
       <span className="when-zh">EN</span>

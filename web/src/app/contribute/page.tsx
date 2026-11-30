@@ -40,7 +40,6 @@ export default function ContributePage() {
   return (
     <main>
       <PageIntro
-        emoji="🤝"
         eyebrow={<T en="Contribute" zh="參與共編" />}
         title={<T en="Write With Us" zh="一起來寫" />}
         lead={<T en="Anyone can contribute. Here are the principles we write by and how co-editing works." zh="所有人都能參與。以下是我們的編輯原則，以及共編的運作方式。" />}

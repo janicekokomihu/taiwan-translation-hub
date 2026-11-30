@@ -12,8 +12,8 @@ export default async function AuthLink() {
   const { data } = await supabase.auth.getClaims();
 
   return data?.claims ? (
-    <Link className="auth-link" href="/account"><T en="My Account" zh="我的帳號" /></Link>
+    <Link className="pill line" href="/account"><T en="My account" zh="我的帳號" /></Link>
   ) : (
-    <Link className="auth-link" href="/login"><T en="Log in" zh="登入" /></Link>
+    <Link className="pill line" href="/login"><T en="Log in" zh="登入" /></Link>
   );
 }

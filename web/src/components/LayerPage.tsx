@@ -13,7 +13,6 @@ export default function LayerPage({ layer }: { layer: Layer }) {
         eyebrow={<T en={layer.kind[0]} zh={layer.kind[1]} />}
         title={<T en={nameEn} zh={nameZh} />}
         lead={<T en={layer.lead[0]} zh={layer.lead[1]} />}
-        emoji={layer.emoji}
       >
         {layer.badge && (
           <span className="badge"><T en={layer.badge[0]} zh={layer.badge[1]} /></span>

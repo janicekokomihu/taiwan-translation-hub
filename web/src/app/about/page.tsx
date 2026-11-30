@@ -42,7 +42,6 @@ export default function AboutPage() {
   return (
     <main>
       <PageIntro
-        emoji="🔍"
         eyebrow={<T en="About" zh="關於" />}
         title={<T en="Why “Translation”?" zh="為什麼需要「轉譯」" />}
         lead={

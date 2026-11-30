@@ -37,7 +37,6 @@ async function AccountContent() {
   return (
     <>
       <PageIntro
-        emoji="👋"
         eyebrow={<T en="My Account" zh="我的帳號" />}
         title={name ? <T en={`Hi, ${name}!`} zh={`嗨，${name}！`} /> : <T en="Welcome!" zh="歡迎！" />}
         lead={<T en={<>Logged in as <strong>{user.email}</strong> (only you can see this).</>} zh={<>你以 <strong>{user.email}</strong> 登入（只有你看得到）。</>} />}

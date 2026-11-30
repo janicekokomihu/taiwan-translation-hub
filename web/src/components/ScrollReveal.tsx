@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 // 要淡入的元素（要跟 globals.css 裡 :where(...) 的清單一致）
 const SELECTOR =
-  ".hero > *, section h2, section .sub, .card, .layers, .table-wrap, .flow, .phase, .empty, .tile";
+  ".page-intro > *, section h2, section .sub, .card, .layers, .table-wrap, .flow, .phase, .empty, .tile";
 
 /** 不畫任何東西，只負責：元素捲進畫面時加上 .is-visible，讓 CSS 播放動畫 */
 export default function ScrollReveal() {
