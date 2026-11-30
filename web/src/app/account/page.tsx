@@ -3,8 +3,10 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import T from "@/components/T";
 import PageIntro from "@/components/PageIntro";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/auth";
+import { ROLES, ROLE_LABELS, ACTION_LABELS, PERMISSIONS, can, type Action } from "@/lib/roles";
 import { signOut } from "./actions";
+import NameForm from "./NameForm";
 
 export const metadata: Metadata = { title: "My Account · 我的帳號" };
 
@@ -26,35 +28,67 @@ export default function AccountPage() {
 
 /** 需要知道「你是誰」的部分，所以包在 Suspense 裡 */
 async function AccountContent() {
-  // getClaims() 會驗證登入憑證是真的（不是偽造的），才回傳使用者資料
-  const supabase = await createClient();
-  const { data } = await supabase.auth.getClaims();
-  const claims = data?.claims;
+  const user = await getCurrentUser();
+  if (!user) redirect("/login"); // 這一頁只有登入的人能看
 
-  // 沒登入就送去登入頁：這一頁只有登入的人能看
-  if (!claims) redirect("/login");
-
-  const email = typeof claims.email === "string" ? claims.email : "";
+  const [roleEn, roleZh] = ROLE_LABELS[user.role];
+  const name = user.displayName;
 
   return (
     <>
       <PageIntro
+        emoji="👋"
         eyebrow={<T en="My Account" zh="我的帳號" />}
-        title={<T en="Welcome! 👋" zh="歡迎！👋" />}
-        lead={<T en={<>You’re logged in as <strong>{email}</strong>.</>} zh={<>你目前以 <strong>{email}</strong> 登入。</>} />}
-      />
+        title={name ? <T en={`Hi, ${name}!`} zh={`嗨，${name}！`} /> : <T en="Welcome!" zh="歡迎！" />}
+        lead={<T en={<>Logged in as <strong>{user.email}</strong> (only you can see this).</>} zh={<>你以 <strong>{user.email}</strong> 登入（只有你看得到）。</>} />}
+      >
+        <span className="badge" style={{ fontSize: 15 }}>
+          <T en={`Role: ${roleEn}`} zh={`角色：${roleZh}`} />
+        </span>
+      </PageIntro>
+
       <section>
-        <div className="wrap">
-          <div className="grid g3">
-            <div className="card">
-              <h3><T en="Your role" zh="你的角色" /></h3>
-              <p><T en="Reader (roles and permissions are coming next)" zh="讀者（角色與權限功能下一步製作）" /></p>
-            </div>
-            <div className="card">
-              <h3><T en="Your contributions" zh="你的貢獻" /></h3>
-              <p><T en="Articles, cards, and fun facts you write will appear here." zh="你寫的專題、知識卡與 Fun Fact 會列在這裡。" /></p>
-            </div>
+        <div className="wrap grid g3">
+          <div className="card">
+            <h3><T en="Your public name" zh="你的公開名稱" /></h3>
+            <p style={{ marginBottom: 14 }}>
+              <T en="Shown on your articles, cards, and forum posts. Your email stays private." zh="會顯示在你的專題、知識卡與論壇發文上；Email 不會公開。" />
+            </p>
+            <NameForm current={name} />
           </div>
+
+          <div className="card">
+            <h3><T en="What you can do" zh="你可以做什麼" /></h3>
+            <ul className="perm-list">
+              {(Object.keys(PERMISSIONS) as Action[]).map((action) => {
+                const ok = can(user.role, action);
+                const [en, zh] = ACTION_LABELS[action];
+                return (
+                  <li key={action} className={ok ? "yes" : "no"}>
+                    <span aria-hidden="true">{ok ? "✅" : "🔒"}</span>
+                    <span><T en={en} zh={zh} /></span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          <div className="card">
+            <h3><T en="The role ladder" zh="角色階梯" /></h3>
+            <p style={{ marginBottom: 10 }}>
+              <T en="Each role can do everything below it. Roles are assigned by subject advisors." zh="每個角色都能做下一階的所有事。角色由領域顧問指派。" />
+            </p>
+            <ol className="ladder">
+              {[...ROLES].reverse().map((r) => (
+                <li key={r} className={r === user.role ? "me" : undefined}>
+                  <T en={ROLE_LABELS[r][0]} zh={ROLE_LABELS[r][1]} />
+                  {r === user.role && <span className="you"><T en="you" zh="你" /></span>}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+        <div className="wrap">
           {/* 用 form 呼叫 Server Action：就算 JavaScript 還沒載入，按鈕也能運作 */}
           <form action={signOut} style={{ marginTop: 28 }}>
             <button className="btn ghost" type="submit"><T en="Log out" zh="登出" /></button>
