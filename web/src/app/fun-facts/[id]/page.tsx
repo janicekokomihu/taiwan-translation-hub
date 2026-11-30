@@ -8,6 +8,9 @@ import LikeButton from "@/components/forum/LikeButton";
 import ReplyForm from "@/components/forum/ReplyForm";
 import DeleteButton from "@/components/forum/DeleteButton";
 import { addReply, deleteFact, toggleLike } from "../actions";
+import FollowButton from "@/components/FollowButton";
+import { getFollowedAuthors } from "@/lib/follows";
+import { toggleAuthorFollow } from "@/app/follow-actions";
 import { AuthorLine, CategoryChip, NeedsMigration, StatusBadge } from "@/components/forum/FactCard";
 import { getCurrentUser } from "@/lib/auth";
 import { getFact } from "@/lib/forum";
@@ -44,6 +47,7 @@ async function FactDetail({ params }: { params: PageProps<"/fun-facts/[id]">["pa
   const img = publicImageUrl(fact.imagePath, POST_BUCKET);
   const isAuthor = !!user && fact.author?.id === user.id;
   const isReviewer = !!user && can(user.role, "review");
+  const followsAuthor = !!fact.author && (await getFollowedAuthors(user?.id ?? null)).has(fact.author.id);
 
   return (
     <div className="fact-layout">
@@ -59,7 +63,12 @@ async function FactDetail({ params }: { params: PageProps<"/fun-facts/[id]">["pa
             <StatusBadge status={fact.status} />
           </div>
           <h1 className="display-l">{fact.title}</h1>
-          <AuthorLine author={fact.author} createdAt={fact.createdAt} now={now} />
+          <div className="author-row">
+            <AuthorLine author={fact.author} createdAt={fact.createdAt} now={now} />
+            {fact.author && !isAuthor && (
+              <FollowButton id={fact.author.id} following={followsAuthor} loggedIn={!!user} action={toggleAuthorFollow} compact />
+            )}
+          </div>
           <p className="fact-full">{fact.body}</p>
           {fact.tags.length > 0 && (
             <ul className="tag-list" aria-label="Tags">

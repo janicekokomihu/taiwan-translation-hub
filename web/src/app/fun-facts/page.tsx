@@ -5,7 +5,9 @@ import T from "@/components/T";
 import PageIntro from "@/components/PageIntro";
 import FactCard, { NeedsMigration } from "@/components/forum/FactCard";
 import { getCurrentUser } from "@/lib/auth";
-import { getCategories, listFacts } from "@/lib/forum";
+import { getCategories, getFollows, listFacts } from "@/lib/forum";
+import FollowButton from "@/components/FollowButton";
+import { toggleFollow } from "./actions";
 import { requestTime } from "@/lib/time";
 import { can } from "@/lib/roles";
 import { layers } from "@/content/layers";
@@ -43,7 +45,11 @@ async function Forum({ searchParams }: { searchParams: PageProps<"/fun-facts">["
   const tag = typeof sp.tag === "string" ? sp.tag : undefined;
 
   const user = await getCurrentUser();
-  const [cats, facts] = await Promise.all([getCategories(), listFacts({ category, tag, userId: user?.id ?? null })]);
+  const [cats, facts, topics] = await Promise.all([
+    getCategories(),
+    listFacts({ category, tag, userId: user?.id ?? null }),
+    getFollows(user?.id ?? null),
+  ]);
   const now = requestTime();
 
   if (!cats.ok || !facts.ok) {
@@ -74,6 +80,17 @@ async function Forum({ searchParams }: { searchParams: PageProps<"/fun-facts">["
           </Link>
         </div>
       </div>
+
+      {/* 選了某個類別時：可以直接追蹤這個主題 */}
+      {category && cats.data.some((c) => c.slug === category) && (() => {
+        const c = cats.data.find((x) => x.slug === category)!;
+        return (
+          <div className="topic-head">
+            <span className="topic-name"><span aria-hidden="true">{c.emoji}</span> <T en={c.en} zh={c.zh} /></span>
+            <FollowButton id={c.slug} following={topics.has(c.slug)} loggedIn={!!user} action={toggleFollow} kind="topic" />
+          </div>
+        );
+      })()}
 
       {tag && (
         <p className="filter-note">

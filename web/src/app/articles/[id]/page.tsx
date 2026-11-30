@@ -15,6 +15,9 @@ import { POST_BUCKET, publicImageUrl } from "@/lib/media";
 import { ROLE_LABELS, ROLES, can, type Role } from "@/lib/roles";
 import { requestTime, timeAgo } from "@/lib/time";
 import { addComment, deleteArticle, toggleArticleLike } from "../actions";
+import FollowButton from "@/components/FollowButton";
+import { getFollowedAuthors } from "@/lib/follows";
+import { toggleAuthorFollow } from "@/app/follow-actions";
 
 export const metadata: Metadata = { title: "Article · 專題文章" };
 
@@ -44,6 +47,7 @@ async function ArticleDetail({ params }: { params: PageProps<"/articles/[id]">["
   const images = a.images.map((img) => ({ url: publicImageUrl(img.path, POST_BUCKET)!, alt: img.alt }));
   const role = ROLES.includes(a.author?.role as Role) ? ROLE_LABELS[a.author!.role as Role] : null;
   const canDelete = !!user && (a.author?.id === user.id || can(user.role, "review"));
+  const followsAuthor = !!a.author && (await getFollowedAuthors(user?.id ?? null)).has(a.author.id);
 
   return (
     <article className="article-read">
@@ -56,6 +60,9 @@ async function ArticleDetail({ params }: { params: PageProps<"/articles/[id]">["
             <time dateTime={a.createdAt}><T en={timeAgo(a.createdAt, now, "en")} zh={timeAgo(a.createdAt, now, "zh-Hant-TW")} /></time>
           </span>
         </div>
+        {a.author && a.author.id !== user?.id && (
+          <FollowButton id={a.author.id} following={followsAuthor} loggedIn={!!user} action={toggleAuthorFollow} compact />
+        )}
         <CategoryChip category={a.category} />
       </header>
 

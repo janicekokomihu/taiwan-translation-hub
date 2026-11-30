@@ -11,12 +11,15 @@ import { getCategories, getFollows, listFacts, rankForYou } from "@/lib/forum";
 import { requestTime } from "@/lib/time";
 import { POST_BUCKET, publicImageUrl } from "@/lib/media";
 import FollowChip from "./FollowChip";
+import FeedTabs from "@/components/FeedTabs";
+import { getFollowedAuthors } from "@/lib/follows";
 
 export const metadata: Metadata = { title: "For You · 為你推薦" };
 
 export default function ForYouPage() {
   return (
     <main className="wrap for-you">
+      <FeedTabs current="for-you" />
       <Suspense fallback={<p className="muted" style={{ padding: "48px 0" }}><T en="Finding fun facts for you…" zh="正在為你挑選 Fun Fact…" /></p>}>
         <Feed />
       </Suspense>
@@ -31,10 +34,11 @@ async function Feed() {
     listFacts({ userId: user?.id ?? null, limit: 100 }),
     getFollows(user?.id ?? null),
   ]);
+  const followedAuthors = await getFollowedAuthors(user?.id ?? null);
   if (!cats.ok || !facts.ok) return <NeedsMigration />;
 
   const now = requestTime();
-  const ranked = rankForYou(facts.data, follows, now).slice(0, 30);
+  const ranked = rankForYou(facts.data, follows, now, followedAuthors).slice(0, 30);
 
   return (
     <div className="fy-layout">
@@ -85,7 +89,11 @@ async function Feed() {
                   <div className="fact-top">
                     {f.category && <span className="cat-chip static"><span aria-hidden="true">{f.category.emoji}</span> <T en={f.category.en} zh={f.category.zh} /></span>}
                     <StatusBadge status={f.status} />
-                    {f.category && follows.has(f.category.slug) && <span className="fy-why"><T en="Because you follow this" zh="因為你追蹤了這個主題" /></span>}
+                    {f.author && followedAuthors.has(f.author.id) ? (
+                      <span className="fy-why"><T en="From a writer you follow" zh="來自你追蹤的作者" /></span>
+                    ) : f.category && follows.has(f.category.slug) ? (
+                      <span className="fy-why"><T en="Because you follow this topic" zh="因為你追蹤了這個主題" /></span>
+                    ) : null}
                   </div>
                   <h2><Link href={`/fun-facts/${f.id}`}>{f.title}</Link></h2>
                   <p className="fy-text">{f.body}</p>

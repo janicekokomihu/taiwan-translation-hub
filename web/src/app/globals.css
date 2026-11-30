@@ -826,6 +826,30 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
   .map-tile{padding:20px 16px}
 }
 
+/* ═══════════ 追蹤 ═══════════ */
+.follow-btn{height:38px;padding:0 18px;border-color:var(--action);background:var(--action);color:var(--on-action)}
+.follow-btn:hover{opacity:.86}
+.follow-btn.on{background:var(--raised);color:var(--ink);border-color:var(--hair)}
+.follow-btn.compact{height:32px;padding:0 14px;font-size:14px}
+.feed-tabs{display:flex;justify-content:center;gap:4px;margin:0 auto 20px;padding:4px;width:max-content;border:1px solid var(--hair);border-radius:9999px;background:var(--raised)}
+.feed-tabs a{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 20px;border-radius:9999px;text-decoration:none;font-weight:500;color:var(--ink-2)}
+.feed-tabs a:hover{color:var(--ink)}
+.feed-tabs a[aria-current="page"]{background:var(--action);color:var(--on-action)}
+.following{padding-top:32px;padding-bottom:24px}
+.following-feed{max-width:640px;margin:0 auto;display:grid;gap:20px}
+.following-summary{margin:0;text-align:center}
+.follow-start{max-width:640px;margin:0 auto;display:grid;gap:14px;padding:32px}
+.person-follow{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;padding:14px 20px;border:1px solid var(--tile-border);border-radius:16px;background:var(--tile)}
+.person-follow b{font:500 22px/1 var(--font-display),sans-serif;font-variant-numeric:tabular-nums}
+.author-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.topic-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border:1px solid var(--tile-border);border-radius:16px;background:var(--tile)}
+.topic-name{font:500 24px/1.2 var(--font-display),var(--font-cjk),sans-serif}
+.following-authors{grid-column:span 6;display:grid;gap:12px;align-content:start}
+.following-topics{grid-column:span 6;display:grid;gap:12px;align-content:start}
+.follow-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.follow-list li{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center}
+@media (max-width:820px){.following-authors,.following-topics{grid-column:1 / -1}}
+
 /* ---------- 雙語：整頁 <html lang> 是哪一種語言，就藏起另一種語言的文字 ---------- */
 html[lang="en"] body [lang="zh-Hant-TW"]{display:none}
 html[lang="zh-Hant-TW"] body [lang="en"]{display:none}

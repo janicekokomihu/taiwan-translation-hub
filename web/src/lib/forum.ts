@@ -1,6 +1,7 @@
 import "server-only";
 
 import { createClient } from "@/lib/supabase/server";
+import { followingFilter, type Following } from "@/lib/following-filter";
 
 // ─────────── 型別 ───────────
 
@@ -97,12 +98,17 @@ export async function getCategories(): Promise<Result<Category[]>> {
 }
 
 /** 論壇列表：可依類別或標籤篩選，最新的在前 */
-export async function listFacts(opts: { category?: string; tag?: string; anyTags?: string[]; userId: string | null; limit?: number }): Promise<Result<Fact[]>> {
+export async function listFacts(opts: { category?: string; tag?: string; anyTags?: string[]; following?: Following; userId: string | null; limit?: number }): Promise<Result<Fact[]>> {
   const supabase = await createClient();
   let q = supabase.from("fun_facts").select(FACT_SELECT).order("created_at", { ascending: false }).limit(opts.limit ?? 60);
   if (opts.category) q = q.eq("category_slug", opts.category);
   if (opts.tag) q = q.contains("tags", [opts.tag]);
   if (opts.anyTags?.length) q = q.overlaps("tags", opts.anyTags); // 有其中任何一個標籤就算
+  if (opts.following) {
+    const or = followingFilter(opts.following);
+    if (!or) return { ok: true, data: [] }; // 什麼都沒追蹤
+    q = q.or(or);
+  }
 
   const { data, error } = await q.returns<Row[]>();
   if (error) {
@@ -155,6 +161,7 @@ export async function getFollows(userId: string | null): Promise<Set<string>> {
 
 /**
  * For You 演算法：每篇貼文算一個分數，分數高的排前面。
+ *   追蹤的作者    +15
  *   追蹤的類別    +10
  *   每個讚        +2
  *   每則回覆      +1
@@ -162,10 +169,11 @@ export async function getFollows(userId: string | null): Promise<Set<string>> {
  *   已查證        +2（鼓勵大家找出處）
  * 沒登入的訪客沒有「追蹤」加分，看到的就是「熱門」排序。
  */
-export function rankForYou(facts: Fact[], follows: Set<string>, now: number): Fact[] {
+export function rankForYou(facts: Fact[], follows: Set<string>, now: number, followedAuthors: Set<string> = new Set()): Fact[] {
   const score = (f: Fact) => {
     const hours = Math.max(0, (now - new Date(f.createdAt).getTime()) / 36e5);
     return (
+      (f.author && followedAuthors.has(f.author.id) ? 15 : 0) +
       (f.category && follows.has(f.category.slug) ? 10 : 0) +
       f.likeCount * 2 +
       f.replyCount +
