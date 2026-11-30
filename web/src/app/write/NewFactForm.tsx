@@ -12,12 +12,12 @@ import { createFact, type NewFactResult } from "../fun-facts/actions";
 
 type Problem = NewFactResult | { ok: false; reason: "image-type" | "image-size" | "image-decode" | "upload" };
 
-export default function NewFactForm({ userId, categories }: { userId: string; categories: Category[] }) {
+export default function NewFactForm({ userId, categories, initialTags = "" }: { userId: string; categories: Category[]; initialTags?: string }) {
   const fileId = useId();
   const [category, setCategory] = useState("");
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
-  const [tags, setTags] = useState("");
+  const [tags, setTags] = useState(initialTags); // 從地圖點「分享」進來時，會預先帶入地名標籤
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null); // 本機預覽：還沒上傳
   const [imageAlt, setImageAlt] = useState("");

@@ -11,6 +11,7 @@ import { ROLE_LABELS, can } from "@/lib/roles";
 import { publicImageUrl } from "@/lib/media";
 import ArticleComposer from "./ArticleComposer";
 import NewFactForm from "./NewFactForm";
+import { normalizeTags } from "@/lib/tags";
 
 export const metadata: Metadata = { title: "Write · 撰寫" };
 
@@ -33,6 +34,9 @@ async function Studio({ searchParams }: { searchParams: PageProps<"/write">["sea
   const canArticle = can(user.role, "writeArticle");
   // 網址 ?type=fact 或 ?type=article 決定分頁；沒指定時，主筆以上預設文章，其他人預設 Fun Fact
   const type = sp.type === "fact" || sp.type === "article" ? sp.type : canArticle ? "article" : "fact";
+
+  // ?tag=臺南：從地圖頁過來時，預先填好標籤
+  const initialTags = typeof sp.tag === "string" ? normalizeTags(sp.tag).map((t) => `#${t}`).join(" ") : "";
 
   const cats = await getCategories();
   const [roleEn, roleZh] = ROLE_LABELS[user.role];
@@ -68,7 +72,7 @@ async function Studio({ searchParams }: { searchParams: PageProps<"/write">["sea
       {!cats.ok ? (
         <NeedsMigration />
       ) : type === "fact" ? (
-        <NewFactForm userId={user.id} categories={cats.data} />
+        <NewFactForm userId={user.id} categories={cats.data} initialTags={initialTags} />
       ) : canArticle ? (
         <ArticleComposer userId={user.id} categories={cats.data} />
       ) : (

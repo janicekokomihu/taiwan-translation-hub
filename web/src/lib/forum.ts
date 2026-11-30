@@ -97,11 +97,12 @@ export async function getCategories(): Promise<Result<Category[]>> {
 }
 
 /** 論壇列表：可依類別或標籤篩選，最新的在前 */
-export async function listFacts(opts: { category?: string; tag?: string; userId: string | null; limit?: number }): Promise<Result<Fact[]>> {
+export async function listFacts(opts: { category?: string; tag?: string; anyTags?: string[]; userId: string | null; limit?: number }): Promise<Result<Fact[]>> {
   const supabase = await createClient();
   let q = supabase.from("fun_facts").select(FACT_SELECT).order("created_at", { ascending: false }).limit(opts.limit ?? 60);
   if (opts.category) q = q.eq("category_slug", opts.category);
   if (opts.tag) q = q.contains("tags", [opts.tag]);
+  if (opts.anyTags?.length) q = q.overlaps("tags", opts.anyTags); // 有其中任何一個標籤就算
 
   const { data, error } = await q.returns<Row[]>();
   if (error) {

@@ -79,10 +79,11 @@ async function myLikes(ids: number[], userId: string | null): Promise<Set<number
   return new Set((data ?? []).map((d: { article_id: number }) => d.article_id));
 }
 
-export async function listArticles(opts: { userId: string | null; category?: string; limit?: number }): Promise<Result<Article[]>> {
+export async function listArticles(opts: { userId: string | null; category?: string; anyTags?: string[]; limit?: number }): Promise<Result<Article[]>> {
   const supabase = await createClient();
   let q = supabase.from("articles").select(SELECT).order("created_at", { ascending: false }).limit(opts.limit ?? 30);
   if (opts.category) q = q.eq("category_slug", opts.category);
+  if (opts.anyTags?.length) q = q.overlaps("tags", opts.anyTags);
   const { data, error } = await q.returns<Row[]>();
   if (error) {
     if (!isMissingTable(error)) console.error("listArticles:", error.message);

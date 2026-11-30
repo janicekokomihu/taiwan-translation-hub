@@ -375,6 +375,12 @@ td.hl{color:var(--ink);font-weight:500}
   .page-intro{padding:48px 20px 32px}
   .band{padding:32px 0 16px}
 }
+@media (max-width:560px){
+  /* 很窄的螢幕：頁首只留「轉」字標誌，把空間讓給按鈕 */
+  .brand > span[lang]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .brand .mark{width:36px;height:36px;font-size:17px}
+  .brandrow .actions{gap:6px}
+}
 @media (max-width:420px){
   .actions .pill.line[href="/login"],.actions .pill.line[href="/account"]{padding:0 14px}
 }
@@ -751,6 +757,61 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
   .composer-bar .fine{display:none}
   .composer-post{flex:1}
   .compose-icons{display:none}
+}
+
+/* ═══════════ 地圖探索 ═══════════ */
+.explore{padding-top:32px;padding-bottom:24px}
+.explore-layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;align-items:start}
+.map-tile{display:grid;gap:12px;padding:28px}
+.map-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.map-legend{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.map-legend .sw{width:14px;height:14px;border-radius:4px;border:1px solid var(--hair)}
+.map-credit{text-align:right}
+
+/* 地圖顏色：內容越多越深（只用明暗，不加新的色相） */
+:root{--map-0:#e9e8ea;--map-1:#c9c7cb;--map-2:#8e8b91;--map-3:#3f3c41;--map-stroke:#fcfcfd;--map-sel:#111113}
+:root[data-theme="dark"]{--map-0:#151a26;--map-1:#22304d;--map-2:#36508a;--map-3:#5b82e6;--map-stroke:#07080c;--map-sel:#eef1f7}
+.sw.lv0{background:var(--map-0)} .sw.lv1{background:var(--map-1)} .sw.lv2{background:var(--map-2)} .sw.lv3{background:var(--map-3)}
+
+.taiwan-map{width:100%;height:auto;max-height:78vh;display:block;margin:0 auto}
+.taiwan-map .county path{stroke:var(--map-stroke);stroke-width:1.2;stroke-linejoin:round;transition:fill .15s ease;cursor:pointer}
+.taiwan-map .lv0 path{fill:var(--map-0)} .taiwan-map .lv1 path{fill:var(--map-1)}
+.taiwan-map .lv2 path{fill:var(--map-2)} .taiwan-map .lv3 path{fill:var(--map-3)}
+.taiwan-map .county:hover path{fill:var(--ink-2)}
+.taiwan-map .county:focus-visible{outline:none}
+.taiwan-map .county:focus-visible path{stroke:var(--focus);stroke-width:3}
+.taiwan-map .county[aria-current="true"] path{fill:var(--map-sel);stroke:var(--map-sel)}
+:root[data-theme="dark"] .taiwan-map .county[aria-current="true"] path{filter:drop-shadow(0 0 10px rgba(122,162,255,.8))}
+.inset-frame{fill:none;stroke:var(--hair);stroke-dasharray:4 4}
+/* 小框裡的島很小：邊線加粗、用同色描邊，讓小島也看得到 */
+.taiwan-map .inset .county path{stroke:var(--map-2);stroke-width:2.5}
+.taiwan-map .inset .county[aria-current="true"] path{stroke:var(--map-sel)}
+.inset-label{font-size:12px;fill:var(--muted);font-family:var(--font-body),var(--font-cjk),sans-serif}
+
+.explore-side{display:grid;gap:16px;position:sticky;top:24px}
+.place-panel{display:grid;gap:14px}
+.place-panel h2{font-size:clamp(30px,3vw,40px)}
+.place-name small{display:none}
+.place-alt{margin:-8px 0 0}
+.place-section{display:grid;gap:10px;padding-top:14px;border-top:1px solid var(--hair)}
+.place-posts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.place-posts li{display:flex;align-items:center;gap:8px;font-size:15px}
+.place-posts a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.post-kind{flex:none}
+.region-list{display:grid;gap:14px}
+.region-list ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.region-list a{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:9999px;border:1px solid var(--hair);background:var(--raised);text-decoration:none;font-size:14px;color:var(--ink-2)}
+.region-list a:hover{border-color:var(--ink-2);color:var(--ink)}
+.region-list a[aria-current="true"]{background:var(--action);color:var(--on-action);border-color:transparent}
+.region-list .count{font-size:11px;padding:0 6px;border-radius:9999px;background:var(--tile);color:var(--ink-2)}
+
+@media (max-width:1000px){
+  .explore-layout{grid-template-columns:1fr}
+  .explore-side{position:static}
+  .taiwan-map{max-height:none}
+}
+@media (max-width:820px){
+  .map-tile{padding:20px 16px}
 }
 
 /* ---------- 雙語：整頁 <html lang> 是哪一種語言，就藏起另一種語言的文字 ---------- */

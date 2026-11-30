@@ -12,6 +12,7 @@ const groups: { key: string; set?: [en: string, zh: string]; items: NavItem[] }[
     key: "layers",
     set: ["Discover", "探索"],
     items: [
+      { href: "/explore", en: "Map", zh: "地圖" },
       { href: "/articles", en: "Articles", zh: "專題文章" },
       { href: "/cards", en: "Knowledge Cards", zh: "知識卡" },
       { href: "/fun-facts", en: "Fun Facts", zh: "趣聞" },
