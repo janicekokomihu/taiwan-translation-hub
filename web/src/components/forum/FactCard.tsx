@@ -96,8 +96,8 @@ export function NeedsMigration() {
       <p><b><T en="The database isn’t fully set up yet." zh="資料庫還沒完全設定好。" /></b></p>
       <p className="muted">
         <T
-          en="Run the migration files in web/supabase/migrations, in order (1 → 5), in the Supabase SQL Editor, then refresh."
-          zh="請到 Supabase 的 SQL Editor，依序（1 → 5）執行 web/supabase/migrations 裡的檔案，再重新整理。"
+          en="Run the migration files in web/supabase/migrations, in number order, in the Supabase SQL Editor, then refresh."
+          zh="請到 Supabase 的 SQL Editor，依照編號順序執行 web/supabase/migrations 裡的所有檔案，再重新整理。"
         />
       </p>
     </div>

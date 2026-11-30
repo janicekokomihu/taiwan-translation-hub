@@ -11,6 +11,8 @@ import { ROLE_LABELS, can } from "@/lib/roles";
 import { publicImageUrl } from "@/lib/media";
 import ArticleComposer from "./ArticleComposer";
 import NewFactForm from "./NewFactForm";
+import PhotoComposer from "./PhotoComposer";
+import { PLACE_BY_SLUG } from "@/content/places";
 import { normalizeTags } from "@/lib/tags";
 
 export const metadata: Metadata = { title: "Write · 撰寫" };
@@ -33,7 +35,9 @@ async function Studio({ searchParams }: { searchParams: PageProps<"/write">["sea
   const sp = await searchParams;
   const canArticle = can(user.role, "writeArticle");
   // 網址 ?type=fact 或 ?type=article 決定分頁；沒指定時，主筆以上預設文章，其他人預設 Fun Fact
-  const type = sp.type === "fact" || sp.type === "article" ? sp.type : canArticle ? "article" : "fact";
+  const type = sp.type === "fact" || sp.type === "article" || sp.type === "photo" ? sp.type : canArticle ? "article" : "fact";
+  // ?place=hualien：從地圖或相簿過來時，預先選好拍攝地點
+  const initialPlace = typeof sp.place === "string" && PLACE_BY_SLUG.has(sp.place) ? sp.place : "";
 
   // ?tag=臺南：從地圖頁過來時，預先填好標籤
   const initialTags = typeof sp.tag === "string" ? normalizeTags(sp.tag).map((t) => `#${t}`).join(" ") : "";
@@ -67,10 +71,15 @@ async function Studio({ searchParams }: { searchParams: PageProps<"/write">["sea
         <Link href="/write?type=fact" aria-current={type === "fact" ? "page" : undefined}>
           <span aria-hidden="true">🤯</span> Fun Fact
         </Link>
+        <Link href="/write?type=photo" aria-current={type === "photo" ? "page" : undefined}>
+          <span aria-hidden="true">📷</span> <T en="Photo" zh="照片" />
+        </Link>
       </nav>
 
       {!cats.ok ? (
         <NeedsMigration />
+      ) : type === "photo" ? (
+        <PhotoComposer userId={user.id} initialPlace={initialPlace} />
       ) : type === "fact" ? (
         <NewFactForm userId={user.id} categories={cats.data} initialTags={initialTags} />
       ) : canArticle ? (

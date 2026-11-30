@@ -6,8 +6,8 @@
 // 4. 優先存成 WebP（檔案最小），舊瀏覽器不支援時改存 JPEG
 
 export type ProcessOptions =
-  | { mode: "crop"; width: number; height: number }
-  | { mode: "fit"; maxSide: number };
+  | { mode: "crop"; width: number; height: number; quality?: number }
+  | { mode: "fit"; maxSide: number; quality?: number }; // quality：0～1，越高越清楚、檔案越大
 
 export const MAX_INPUT_BYTES = 15 * 1024 * 1024; // 原始檔最大 15 MB（處理後會小很多）
 
@@ -41,9 +41,9 @@ export async function processImage(file: File, opts: ProcessOptions): Promise<Bl
   const toBlob = (type: string, quality: number) =>
     new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, quality));
 
-  const webp = await toBlob("image/webp", 0.85);
+  const webp = await toBlob("image/webp", opts.quality ?? 0.85);
   if (webp && webp.type === "image/webp") return webp;
-  const jpeg = await toBlob("image/jpeg", 0.88);
+  const jpeg = await toBlob("image/jpeg", Math.min(1, (opts.quality ?? 0.85) + 0.03));
   if (!jpeg) throw new Error("encode failed");
   return jpeg;
 }

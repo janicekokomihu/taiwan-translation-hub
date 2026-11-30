@@ -2,6 +2,7 @@
 
 export const PROFILE_BUCKET = "profile-media"; // 頭像、封面
 export const POST_BUCKET = "post-media"; // 貼文配圖
+export const ALBUM_BUCKET = "album"; // 相簿攝影作品
 
 export type ImageKind = "avatar" | "cover";
 
@@ -13,6 +14,10 @@ export const IMAGE_SPECS: Record<ImageKind, { width: number; height: number }> =
 
 // 貼文配圖：保留原比例，最長邊縮到 1600px
 export const POST_IMAGE_MAX_SIDE = 1600;
+
+// 相簿照片：攝影作品要清楚，最長邊 2400px、品質 0.92
+export const ALBUM_MAX_SIDE = 2400;
+export const ALBUM_QUALITY = 0.92;
 
 /** 由儲存路徑組出公開網址，例如 <id>/avatar-123.webp → https://xxx.supabase.co/storage/v1/object/public/... */
 export function publicImageUrl(path: string | null | undefined, bucket: string = PROFILE_BUCKET): string | null {
