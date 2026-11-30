@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import T from "./T";
 import NavLinks from "./NavLinks";
+import NavList from "./NavList";
 import LangToggle from "./LangToggle";
 import ThemeToggle from "./ThemeToggle";
 import AuthLink from "./AuthLink";
@@ -29,7 +30,10 @@ export default function SiteHeader() {
           </Link>
         </div>
       </div>
-      <NavLinks />
+      {/* 網址是執行時才知道的資料：等待時先顯示沒有標示目前頁面的選單 */}
+      <Suspense fallback={<NavList pathname={null} />}>
+        <NavLinks />
+      </Suspense>
     </header>
   );
 }
