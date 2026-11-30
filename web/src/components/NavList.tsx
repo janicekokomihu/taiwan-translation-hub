@@ -1,12 +1,23 @@
 import Link from "next/link";
 
-// 主選單五個連結；另一種語言以小字附在旁邊，兩種讀者都看得懂
-const links = [
-  { href: "/articles", en: "Articles", zh: "專題文章" },
-  { href: "/cards", en: "Knowledge Cards", zh: "知識卡" },
-  { href: "/fun-facts", en: "Fun Facts", zh: "趣聞" },
-  { href: "/for-you", en: "For You", zh: "為你推薦" },
-  { href: "/about", en: "About", zh: "關於" },
+type NavItem = { href: string; en: string; zh: string };
+
+// 主選單分成三組：
+// 1. For You（個人化入口，排第一）
+// 2. 探索（專題文章、知識卡、Fun Fact 三層知識）—— 視覺上框成一組
+// 3. 關於（位置待定，暫時放最後）
+const groups: { key: string; set?: [en: string, zh: string]; items: NavItem[] }[] = [
+  { key: "you", items: [{ href: "/for-you", en: "For You", zh: "為你推薦" }] },
+  {
+    key: "layers",
+    set: ["Discover", "探索"],
+    items: [
+      { href: "/articles", en: "Articles", zh: "專題文章" },
+      { href: "/cards", en: "Knowledge Cards", zh: "知識卡" },
+      { href: "/fun-facts", en: "Fun Facts", zh: "趣聞" },
+    ],
+  },
+  { key: "about", items: [{ href: "/about", en: "About", zh: "關於" }] },
 ];
 
 /**
@@ -14,21 +25,30 @@ const links = [
  * pathname 為 null 時不標示目前頁面 —— 用在 Suspense 等待期間，先顯示連結本身。
  */
 export default function NavList({ pathname }: { pathname: string | null }) {
+  const isActive = (href: string) => !!pathname && (pathname === href || pathname.startsWith(href + "/"));
+
   return (
     <nav className="full" aria-label="Main">
-      <ul>
-        {links.map((l) => {
-          const active = !!pathname && (pathname === l.href || pathname.startsWith(l.href + "/"));
-          return (
+      {groups.map((g) => (
+        // 三層知識那一組用 aria-label 告訴螢幕閱讀器「這是一組」
+        <ul key={g.key} className={`nav-group nav-${g.key}`} aria-label={g.set ? g.set[0] : undefined}>
+          {g.set && (
+            <li className="nav-set-label" aria-hidden="true">
+              <span lang="en">{g.set[0]}</span>
+              <span lang="zh-Hant-TW">{g.set[1]}</span>
+            </li>
+          )}
+          {g.items.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} aria-current={active ? "page" : undefined}>
+              <Link href={l.href} aria-current={isActive(l.href) ? "page" : undefined}>
+                {g.key === "you" && <span className="nav-spark" aria-hidden="true">✦</span>}
                 <span lang="en">{l.en} <small>{l.zh}</small></span>
                 <span lang="zh-Hant-TW">{l.zh} <small>{l.en}</small></span>
               </Link>
             </li>
-          );
-        })}
-      </ul>
+          ))}
+        </ul>
+      ))}
     </nav>
   );
 }

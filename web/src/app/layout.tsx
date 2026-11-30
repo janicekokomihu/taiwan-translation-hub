@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { Host_Grotesk, Instrument_Sans, Noto_Sans_TC } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import ScrollReveal from "@/components/ScrollReveal";
 import "./globals.css";
 
 // 標題字：Host Grotesk（variable font，一個檔案包含所有粗細）
@@ -52,10 +50,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         <SiteHeader />
-        {/* ScrollReveal 會讀網址（換頁時重新偵測），所以也包在 Suspense 裡 */}
-        <Suspense fallback={null}>
-          <ScrollReveal />
-        </Suspense>
         {children}
         <SiteFooter />
       </body>

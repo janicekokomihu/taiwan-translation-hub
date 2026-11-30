@@ -122,13 +122,23 @@ h3{font-size:22px;line-height:1.25}
 .lang-toggle{display:none}
 .js .lang-toggle{display:inline-flex}
 
-nav.full{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
-nav.full ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr)}
-nav.full a{display:block;padding:14px 0;text-decoration:none;color:var(--ink-2);font-weight:500;transition:color .15s ease}
-nav.full li + li a{padding-left:20px;border-left:1px solid var(--hair)}
-nav.full a small{font-size:13px;color:var(--muted);margin-left:6px;font-weight:400}
-nav.full a:hover,nav.full a[aria-current="page"]{color:var(--ink)}
-nav.full a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--ink)}
+/* 主選單：For You｜［三層知識］｜關於 */
+nav.full{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+nav.full ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:2px}
+nav.full a{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:9999px;text-decoration:none;color:var(--ink-2);font-weight:500;white-space:nowrap;transition:color .15s ease,background-color .15s ease}
+nav.full a small{font-size:13px;color:var(--muted);margin-left:4px;font-weight:400}
+nav.full a:hover{color:var(--ink);background:var(--tile)}
+nav.full a[aria-current="page"]{background:var(--action);color:var(--on-action)}
+nav.full a[aria-current="page"] small{color:inherit;opacity:.7}
+/* 三層知識：框成一組，前面有小標 */
+.nav-layers{border:1px solid var(--hair);border-radius:9999px;padding:3px !important;background:var(--raised)}
+.nav-set-label{padding:0 10px 0 12px;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:var(--label-track);color:var(--muted);white-space:nowrap}
+.nav-layers a{height:34px}
+/* For You：小星星 */
+.nav-spark{color:var(--ink);font-size:13px}
+:root[data-theme="dark"] .nav-spark{color:#a9bdff;text-shadow:0 0 10px rgba(122,162,255,.8)}
+/* 關於：推到最右邊，和其他分開 */
+.nav-about{margin-left:auto !important}
 
 /* ---------- 磚塊（bento tile） ---------- */
 .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
@@ -339,9 +349,10 @@ td.hl{color:var(--ink);font-weight:500}
   .brand small{display:none}
   .brand{font-size:17px}
   .hide-narrow{display:none}
-  nav.full{overflow-x:auto;scrollbar-width:none}
-  nav.full ul{grid-template-columns:repeat(5,max-content)}
-  nav.full li + li a{padding-left:16px;margin-left:16px}
+  nav.full{overflow-x:auto;scrollbar-width:none;gap:8px}
+  nav.full a small{display:none}
+  .nav-set-label{display:none}
+  .nav-about{margin-left:0 !important}
   .hero-bento{padding:28px 0 40px}
   .bento{grid-template-columns:1fr;gap:12px}
   .bento > .tile{grid-column:1 / -1}
@@ -622,17 +633,23 @@ html[lang="zh-Hant-TW"] body [lang="en"]{display:none}
 html[lang="en"] .when-zh{display:none}
 html[lang="zh-Hant-TW"] .when-en{display:none}
 
-/* ---------- 捲動淡入：位移短、速度快，安靜不搶戲 ----------
-   :where() 讓這條規則「權重為零」，所以 .is-visible 一定蓋得過它。
-   transition 同時列出 hover 會用到的屬性，避免淡入設定蓋掉滑鼠互動。 */
-.js :where(.page-intro > *, section h2, section .sub, .card, .layers, .table-wrap, .flow, .phase, .empty, .tile){
-  opacity:0;transform:translateY(14px);
-  transition:opacity .6s ease,transform .6s ease,background-color .15s ease,border-color .15s ease,box-shadow .15s ease
+/* ---------- 捲動淡入：純 CSS 的「捲動驅動動畫」（scroll-driven animation） ----------
+   animation-timeline: view() 讓動畫進度跟著「元素進入畫面的程度」走，不需要任何 JavaScript。
+   - 一開始就在畫面裡的元素直接是完成狀態（第一屏不會閃）
+   - 不支援的瀏覽器（@supports 檢查）就直接顯示內容，不會壞掉
+   - 開啟「減少動態效果」的使用者完全不播放 */
+@keyframes reveal{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    :where(section h2, section .sub, .card, .layers, .table-wrap, .flow, .phase, .empty, .tile){
+      animation:reveal linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 55%;
+    }
+  }
 }
-.js .is-visible{opacity:1;transform:none}
 
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
-  .js :where(.page-intro > *, section h2, section .sub, .card, .layers, .table-wrap, .flow, .phase, .empty, .tile){opacity:1;transform:none;transition:none}
   .layer-rows .go-arrow{transition:none}
 }
