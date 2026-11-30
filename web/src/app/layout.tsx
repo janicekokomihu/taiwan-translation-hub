@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Noto_Sans_TC, Noto_Serif_TC } from "next/font/google";
+import { Bricolage_Grotesque, Noto_Sans_TC, Space_Mono } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ScrollReveal from "@/components/ScrollReveal";
@@ -7,14 +7,20 @@ import "./globals.css";
 
 // 中文字型檔很大，preload: false 表示不在一開始就整包下載，用到時才載入
 const sans = Noto_Sans_TC({
-  weight: ["400", "500", "700"],
+  weight: ["400", "500", "700", "900"],
   variable: "--font-sans",
   preload: false,
 });
-const serif = Noto_Serif_TC({
-  weight: ["500", "700", "900"],
-  variable: "--font-serif",
-  preload: false,
+// 英文標題：粗胖、有個性的展示字型（variable font：一個檔案包含所有粗細）
+const display = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-display",
+});
+// 貼紙、小標籤：打字機風格的等寬字
+const mono = Space_Mono({
+  weight: ["400", "700"],
+  subsets: ["latin"],
+  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
@@ -38,7 +44,7 @@ try {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${display.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: initScript }} />
       </head>

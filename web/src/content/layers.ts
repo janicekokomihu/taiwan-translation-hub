@@ -11,6 +11,8 @@ export type Layer = {
   points: Bi[]; // 這一層的規則
   relation: Bi; // 跟其他層的關係
   badge?: Bi;
+  emoji: string; // 磚塊與分頁上的大貼圖
+  fill: "orange" | "lime" | "pink"; // 首頁磚塊的底色
   template?: string; // GitHub 上的範本
 };
 
@@ -20,6 +22,8 @@ export const layers: Layer[] = [
   {
     href: "/articles",
     cls: "top",
+    emoji: "✍️",
+    fill: "orange",
     name: ["Articles", "專題文章"],
     kind: ["Interpretation layer · what it means", "詮釋層・意味著什麼"],
     lead: [
@@ -37,6 +41,8 @@ export const layers: Layer[] = [
   {
     href: "/cards",
     cls: "base",
+    emoji: "🗂️",
+    fill: "lime",
     name: ["Knowledge Cards", "知識卡"],
     kind: ["Fact layer · what it is", "事實層・是什麼"],
     lead: [
@@ -57,6 +63,8 @@ export const layers: Layer[] = [
   {
     href: "/fun-facts",
     cls: "fun",
+    emoji: "🤯",
+    fill: "pink",
     name: ["Fun Facts", "Fun Fact"],
     kind: ["Curiosity layer · what people say", "好奇層・聽說是這樣"],
     lead: [

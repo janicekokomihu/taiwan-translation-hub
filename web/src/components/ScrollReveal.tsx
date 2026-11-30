@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 // 要淡入的元素（要跟 globals.css 裡 :where(...) 的清單一致）
 const SELECTOR =
-  ".hero > *, section h2, section .sub, .card, .layers, .table-wrap, .flow, .phase, .empty";
+  ".hero > *, section h2, section .sub, .card, .layers, .table-wrap, .flow, .phase, .empty, .tile";
 
 /** 不畫任何東西，只負責：元素捲進畫面時加上 .is-visible，讓 CSS 播放動畫 */
 export default function ScrollReveal() {
@@ -26,7 +26,10 @@ export default function ScrollReveal() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
+            const el = entry.target as HTMLElement;
+            el.classList.add("is-visible");
+            // 淡入完成後清掉延遲，不然滑鼠移上去的「浮起」效果也會被延遲
+            el.addEventListener("transitionend", () => (el.style.transitionDelay = ""), { once: true });
             observer.unobserve(entry.target); // 只播一次
           }
         });

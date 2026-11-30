@@ -13,6 +13,7 @@ export default function LoginPage(props: PageProps<"/login">) {
     <main>
       {/* 標題區不需要知道使用者是誰，可以事先產生好 */}
       <PageIntro
+        emoji="🔑"
         eyebrow={<T en="Log in" zh="登入" />}
         title={<T en="Join the Hub" zh="加入轉譯站" />}
         lead={<T en="Log in to write articles, edit knowledge cards, and share fun facts." zh="登入後就能撰寫專題、編輯知識卡、分享 Fun Fact。" />}
