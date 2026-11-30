@@ -1,0 +1,38 @@
+"use client"; // 需要偵測捲動位置，只能在瀏覽器執行
+
+import { useEffect } from "react";
+
+// 要淡入的元素（要跟 globals.css 裡 :where(...) 的清單一致）
+const SELECTOR =
+  ".hero > *, section h2, section .sub, .card, .layers, .table-wrap, .flow, .phase";
+
+/** 不畫任何東西，只負責：元素捲進畫面時加上 .is-visible，讓 CSS 播放動畫 */
+export default function ScrollReveal() {
+  // useEffect：等頁面出現在瀏覽器之後才執行裡面的程式
+  useEffect(() => {
+    const targets = document.querySelectorAll<HTMLElement>(SELECTOR);
+
+    targets.forEach((el) => {
+      // 同一排的元素依序延遲一點點，產生「接連出現」的感覺
+      const index = Array.from(el.parentElement?.children ?? []).indexOf(el);
+      el.style.transitionDelay = Math.min(index, 6) * 90 + "ms";
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target); // 只播一次
+          }
+        });
+      },
+      { threshold: 0.15 }, // 元素露出 15% 時觸發
+    );
+
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect(); // 離開頁面時停止監看，避免浪費資源
+  }, []);
+
+  return null;
+}

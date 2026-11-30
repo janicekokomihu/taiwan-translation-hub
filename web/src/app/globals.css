@@ -1,0 +1,93 @@
+:root{
+  --bg:#f7f3ec; --surface:#fffdf9; --ink:#1f2a2b; --muted:#5b6667;
+  --line:#e2dacb; --accent:#1d6b5f; --accent-soft:#dcece7; --warm:#b5532f; --warm-soft:#f5e3d9; --fun:#7d4f96; --fun-soft:#efe4f4;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141b1b; --surface:#1c2525; --ink:#e9ece8; --muted:#a3adab;
+    --line:#2f3b3a; --accent:#6cc3b1; --accent-soft:#1f3632; --warm:#e8916d; --warm-soft:#3a2720; --fun:#c9a3dc; --fun-soft:#2e2436;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141b1b; --surface:#1c2525; --ink:#e9ece8; --muted:#a3adab;
+  --line:#2f3b3a; --accent:#6cc3b1; --accent-soft:#1f3632; --warm:#e8916d; --warm-soft:#3a2720; --fun:#c9a3dc; --fun-soft:#2e2436;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans),system-ui,-apple-system,"PingFang TC",sans-serif;line-height:1.8;font-size:17px}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header.top{border-bottom:1px solid var(--line);background:var(--surface)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.brand{font-family:var(--font-serif),serif;font-weight:900;font-size:20px;text-decoration:none;color:var(--ink);letter-spacing:.08em}
+nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-size:15px}
+nav a:first-child{margin-left:0}
+nav a:hover{color:var(--accent)}
+.hero{padding-top:88px;padding-bottom:72px}
+.eyebrow{color:var(--warm);font-weight:700;letter-spacing:.2em;font-size:14px}
+h1{font-family:var(--font-serif),serif;font-weight:900;font-size:clamp(40px,8vw,76px);line-height:1.15;margin:12px 0 20px;letter-spacing:.04em}
+.lead{font-size:clamp(18px,2.4vw,22px);color:var(--muted);max-width:720px;margin:0}
+.lead strong{color:var(--ink)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;border:1.5px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--bg)}
+.btn.ghost{color:var(--accent)}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--font-serif),serif;font-size:clamp(26px,4vw,36px);margin:0 0 8px;letter-spacing:.04em}
+.sub{color:var(--muted);margin:0 0 32px;max-width:720px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.layers{display:grid;gap:0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.layer{padding:26px 24px;display:grid;grid-template-columns:150px 1fr;gap:20px}
+.layer.top{background:var(--warm-soft)}
+.layer.base{background:var(--accent-soft)}
+.layer .tag{font-family:var(--font-serif),serif;font-weight:900;font-size:22px}
+.layer.top .tag{color:var(--warm)}
+.layer.base .tag{color:var(--accent)}
+.layer.fun{background:var(--fun-soft)}
+.layer.fun .tag{color:var(--fun)}
+.badge{display:inline-block;margin-top:6px;padding:1px 10px;border-radius:999px;border:1px dashed var(--fun);color:var(--fun);font-family:var(--font-sans),sans-serif;font-size:12px;font-weight:700}
+.layer small{display:block;font-family:var(--font-sans),sans-serif;font-weight:500;font-size:13px;color:var(--muted)}
+.layer ul{margin:0;padding-left:18px}
+.arrow{text-align:center;font-size:14px;color:var(--muted);background:var(--surface);padding:8px;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.principle .num{font-family:var(--font-serif),serif;font-weight:900;font-size:30px;color:var(--accent);line-height:1}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:15.5px}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:var(--bg)}
+tr:last-child td{border-bottom:none}
+td.hl{color:var(--accent);font-weight:700}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:500;font-size:15px}
+.step.end{border-color:var(--warm);color:var(--warm)}
+.flow .sep{color:var(--muted)}
+.phase{border-left:3px solid var(--accent);padding:4px 0 4px 18px;margin-bottom:22px}
+.phase b{display:block}
+.phase > span{display:block;color:var(--muted);font-size:15.5px}
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:640px){
+  nav{display:none}
+  .layer{grid-template-columns:1fr;gap:8px}
+  .hero{padding-top:56px;padding-bottom:48px}
+}
+/* 捲動淡入效果：只有在 JavaScript 能執行時（html 有 .js）才先隱藏。
+   :where() 讓這條規則「權重為零」，所以下面的 .is-visible 一定蓋得過它 */
+.js :where(.hero > *, section h2, section .sub, .card, .layers, .table-wrap, .flow, .phase){opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .is-visible{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  .js :where(.hero > *, section h2, section .sub, .card, .layers, .table-wrap, .flow, .phase){opacity:1;transform:none;transition:none}
+}
+/* 雙語：整頁 <html lang> 是哪一種語言，就藏起另一種語言的文字 */
+html[lang="en"] body [lang="zh-Hant-TW"]{display:none}
+html[lang="zh-Hant-TW"] body [lang="en"]{display:none}
+/* 語言切換按鈕：只有 JavaScript 能執行時才顯示 */
+.lang-toggle{display:none;padding:6px 14px;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.lang-toggle:hover{background:var(--accent-soft)}
+.js .lang-toggle{display:inline-block}
+/* 語言按鈕上的文字：顯示「可以切換到」的語言 */
+html[lang="en"] .when-zh{display:none}
+html[lang="zh-Hant-TW"] .when-en{display:none}
