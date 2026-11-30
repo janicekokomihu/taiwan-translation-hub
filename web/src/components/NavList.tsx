@@ -1,10 +1,11 @@
 import Link from "next/link";
 
-// 主選單四個連結；另一種語言以小字附在旁邊，兩種讀者都看得懂
+// 主選單五個連結；另一種語言以小字附在旁邊，兩種讀者都看得懂
 const links = [
   { href: "/articles", en: "Articles", zh: "專題文章" },
   { href: "/cards", en: "Knowledge Cards", zh: "知識卡" },
   { href: "/fun-facts", en: "Fun Facts", zh: "趣聞" },
+  { href: "/for-you", en: "For You", zh: "為你推薦" },
   { href: "/about", en: "About", zh: "關於" },
 ];
 

@@ -123,7 +123,7 @@ h3{font-size:22px;line-height:1.25}
 .js .lang-toggle{display:inline-flex}
 
 nav.full{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
-nav.full ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+nav.full ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr)}
 nav.full a{display:block;padding:14px 0;text-decoration:none;color:var(--ink-2);font-weight:500;transition:color .15s ease}
 nav.full li + li a{padding-left:20px;border-left:1px solid var(--hair)}
 nav.full a small{font-size:13px;color:var(--muted);margin-left:6px;font-weight:400}
@@ -340,7 +340,7 @@ td.hl{color:var(--ink);font-weight:500}
   .brand{font-size:17px}
   .hide-narrow{display:none}
   nav.full{overflow-x:auto;scrollbar-width:none}
-  nav.full ul{grid-template-columns:repeat(4,max-content)}
+  nav.full ul{grid-template-columns:repeat(5,max-content)}
   nav.full li + li a{padding-left:16px;margin-left:16px}
   .hero-bento{padding:28px 0 40px}
   .bento{grid-template-columns:1fr;gap:12px}
@@ -473,6 +473,147 @@ td.hl{color:var(--ink);font-weight:500}
   .uploader.avatar .uploader-frame{width:96px;height:96px}
   .segmented legend{float:none;width:100%;margin-bottom:6px}
   .profile-card.large .profile-card-body{padding:0 20px 24px}
+}
+
+/* ═══════════ Fun Fact 論壇 ═══════════ */
+.rule-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0}
+.rule-chips li{font-size:14px;color:var(--ink-2);border:1px solid var(--hair);border-radius:9999px;padding:4px 14px;background:var(--raised)}
+.forum{display:grid;gap:20px;padding-bottom:24px}
+.forum-toolbar{display:grid;gap:14px}
+.forum-toolbar .actions{justify-content:flex-end}
+.chip-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.cat-chip{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:6px 14px;border-radius:9999px;border:1px solid var(--hair);background:var(--raised);text-decoration:none;font-size:14px;font-weight:500;color:var(--ink-2);position:relative;z-index:1}
+a.cat-chip:hover{border-color:var(--ink-2);color:var(--ink)}
+.cat-chip[aria-current="page"]{background:var(--action);color:var(--on-action);border-color:transparent}
+.filter-note{margin:0;color:var(--ink-2)}
+
+.fact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;align-items:start}
+.fact-card{padding:0;display:flex;flex-direction:column}
+.fact-image{position:relative;aspect-ratio:4 / 3;background:var(--raised);border-bottom:1px solid var(--tile-border)}
+.fact-image img{object-fit:cover}
+.fact-body{padding:22px;display:flex;flex-direction:column;gap:10px}
+.fact-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fact-card h3{font-size:21px;line-height:1.25}
+.fact-card h3 a{text-decoration:none}
+/* 「撐滿連結」：標題連結的可點範圍覆蓋整張卡，但卡片上其他按鈕仍在它上面可以點 */
+.stretched::after{content:"";position:absolute;inset:0;z-index:0;border-radius:16px}
+.fact-card:hover h3 a{text-decoration:underline}
+.fact-card:focus-within{outline:2px solid var(--focus);outline-offset:3px}
+.fact-card :focus-visible{outline:none}
+.fact-excerpt{margin:0;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.tag-list{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+.tag-list a,.tag-list span{position:relative;z-index:1;font-size:13px;color:var(--muted);text-decoration:none;padding:2px 8px;border-radius:9999px;background:var(--raised);border:1px solid var(--hair)}
+.tag-list a:hover{color:var(--ink);border-color:var(--ink-2)}
+.fact-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:4px;padding-top:12px;border-top:1px solid var(--hair)}
+.author-line{display:inline-flex;align-items:center;gap:8px;font-size:14px;position:relative;z-index:1}
+.author-line .avatar-initial{border-width:0}
+.author-name{font-weight:500;text-decoration:none}
+.author-name:hover{text-decoration:underline}
+.fact-stats{display:inline-flex;align-items:center;gap:6px;position:relative;z-index:1}
+.like-btn,.reply-count{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:9999px;border:1px solid var(--hair);background:var(--raised);color:var(--ink-2);font:500 14px/1 var(--font-body),sans-serif;text-decoration:none;cursor:pointer;font-variant-numeric:tabular-nums}
+.like-btn:hover{border-color:var(--ink-2);color:var(--ink)}
+.like-btn.on{color:var(--err);border-color:var(--err)}
+.like-btn span[aria-hidden]{font-size:16px}
+.reply-count{cursor:default}
+a.reply-count{cursor:pointer}
+.badge.verified{background:var(--ok-bg);color:var(--ok)}
+
+/* 發文表單 */
+.new-fact{display:grid;gap:22px;padding:32px;max-width:820px}
+.field-legend{display:block;font-weight:500;font-size:15px;margin-bottom:8px;padding:0}
+fieldset.field{border:0;margin:0;padding:0;min-width:0}
+.chip-picker{display:flex;flex-wrap:wrap;gap:8px}
+.dropzone{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:24px;border:1px dashed var(--muted);border-radius:16px;background:var(--raised)}
+.dropzone .file-input:focus-visible + label{outline:2px solid var(--focus);outline-offset:3px}
+.dropzone label{cursor:pointer}
+.post-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.post-preview-img{position:relative;aspect-ratio:4 / 3;border-radius:14px;overflow:hidden;background:var(--raised);border:1px solid var(--hair)}
+.post-preview-img img{object-fit:cover}
+
+/* 單篇貼文 */
+.fact-page{padding-top:32px;padding-bottom:24px}
+.back-link{display:inline-block;margin-bottom:20px}
+.fact-layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;align-items:start}
+.fact-main{padding:0}
+.fact-hero-img{position:relative;margin:0;aspect-ratio:16 / 10;background:var(--raised);border-bottom:1px solid var(--tile-border)}
+.fact-hero-img img{object-fit:cover}
+.fact-main-body{padding:32px;display:grid;gap:16px}
+.fact-main-body h1{margin:0}
+.fact-full{margin:0;font-size:18px;line-height:1.7;color:var(--ink);white-space:pre-line}
+.fact-actions{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.pill.danger{color:var(--err)}
+.pill.danger:hover{background:var(--err-bg)}
+.fact-side{display:grid;gap:16px;position:sticky;top:24px}
+.replies{display:grid;gap:16px}
+.replies h2{font-size:22px}
+.reply-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.reply-list li{display:grid;gap:6px;padding-bottom:14px;border-bottom:1px solid var(--hair)}
+.reply-list p{margin:0;white-space:pre-line}
+.reply-form{display:grid;gap:10px}
+.reply-form textarea{width:100%;min-height:88px}
+.promote-form{display:grid;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--hair)}
+.promote-form label{font-weight:500;font-size:14px}
+
+/* 類別管理 */
+.cat-list-tile{grid-column:span 7}
+.cat-form-tile{grid-column:span 5;display:grid;gap:16px}
+.cat-list{list-style:none;margin:14px 0 0;padding:0}
+.cat-list li + li{border-top:1px solid var(--hair)}
+.cat-list a{display:grid;grid-template-columns:32px 1fr auto;gap:12px;align-items:center;padding:12px 0;text-decoration:none}
+.cat-list code{font-size:13px;color:var(--muted)}
+
+/* ═══════════ For You 動態 ═══════════ */
+.for-you{padding-top:32px;padding-bottom:24px}
+.fy-layout{display:grid;grid-template-columns:320px minmax(0,720px);gap:24px;justify-content:center;align-items:start}
+.fy-side{position:sticky;top:24px;display:grid;gap:14px}
+.fy-title{font-size:32px}
+.fy-side p{margin:0}
+.follow-chips{display:flex;flex-wrap:wrap;gap:8px}
+.follow-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:9999px;border:1px solid var(--hair);background:var(--raised);color:var(--ink-2);font:500 14px/1.3 var(--font-body),var(--font-cjk),sans-serif;cursor:pointer;transition:background-color .15s ease,border-color .15s ease}
+.follow-chip:hover{border-color:var(--ink-2)}
+.follow-chip.on{background:var(--action);color:var(--on-action);border-color:transparent}
+.fy-how{padding-top:12px;border-top:1px solid var(--hair)}
+
+/* 一次一則、上下滑動會「吸附」到下一則（scroll snap） */
+.fy-feed{
+  height:min(calc(100svh - 200px),860px);min-height:520px;overflow-y:auto;overscroll-behavior:contain;
+  scroll-snap-type:y mandatory;border-radius:20px;border:1px solid var(--tile-border);box-shadow:var(--glow);
+  scrollbar-width:none;background:var(--tile)
+}
+.fy-slide{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;align-items:flex-end;background:var(--tile)}
+.fy-slide + .fy-slide{border-top:1px solid var(--tile-border)}
+.fy-bg{object-fit:cover}
+/* 有照片時：底部加深色漸層，白字才看得清楚（不論淺色或深色主題） */
+.fy-slide.has-image::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.82) 100%);pointer-events:none}
+.fy-slide.has-image .fy-content{color:#fff}
+.fy-slide.has-image :is(.fy-text,.muted){color:rgba(255,255,255,.86)}
+.fy-slide.has-image .fact-foot{border-top-color:rgba(255,255,255,.25)}
+.fy-slide.has-image .author-name{color:#fff}
+.fy-glyph{position:absolute;top:8%;left:50%;translate:-50% 0;font-size:clamp(120px,22vw,220px);line-height:1;opacity:.9;filter:saturate(.9)}
+:root[data-theme="dark"] .fy-glyph{filter:drop-shadow(0 0 40px rgba(122,162,255,.35))}
+.fy-content{position:relative;z-index:1;width:100%;padding:32px;display:grid;gap:12px}
+.fy-content h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1}
+.fy-content h2 a{text-decoration:none;color:inherit}
+.fy-content h2 a:hover{text-decoration:underline}
+.fy-text{margin:0;color:var(--ink-2);font-size:17px;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.fy-why{font-size:13px;color:inherit;opacity:.8}
+.cat-chip.static{cursor:default}
+.fy-empty{align-self:start}
+
+@media (max-width:1000px){
+  .fact-layout{grid-template-columns:1fr}
+  .fact-side{position:static}
+  .cat-list-tile,.cat-form-tile{grid-column:1 / -1}
+  .fy-layout{grid-template-columns:1fr}
+  .fy-side{position:static}
+}
+@media (max-width:820px){
+  .forum-toolbar .actions{justify-content:flex-start}
+  .new-fact{padding:24px 20px}
+  .post-preview{grid-template-columns:1fr}
+  .fact-main-body{padding:24px 20px}
+  .fy-feed{height:calc(100svh - 140px);min-height:460px;border-radius:16px}
+  .fy-content{padding:24px 20px}
 }
 
 /* ---------- 雙語：整頁 <html lang> 是哪一種語言，就藏起另一種語言的文字 ---------- */

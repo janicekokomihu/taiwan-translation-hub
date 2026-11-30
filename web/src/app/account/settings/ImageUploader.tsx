@@ -5,51 +5,13 @@ import Image from "next/image";
 import T from "@/components/T";
 import { createClient } from "@/lib/supabase/client";
 import { IMAGE_SPECS, PROFILE_BUCKET, type ImageKind } from "@/lib/media";
+import { MAX_INPUT_BYTES, extFor, processImage } from "@/lib/image-process";
 import { setProfileImage } from "../actions";
-
-const MAX_INPUT_BYTES = 15 * 1024 * 1024; // 原始檔最大 15 MB（處理後會小很多）
 
 type Status =
   | { kind: "idle" }
   | { kind: "working"; step: "processing" | "uploading" }
   | { kind: "error"; reason: "type" | "size" | "decode" | "upload" | "needs-migration" };
-
-/**
- * 在瀏覽器裡處理圖片：
- * 1. 依手機拍照的方向轉正  2. 從中間裁成需要的比例  3. 縮小到需要的尺寸
- * 4. 重新畫一次再存檔 → 照片裡隱藏的 EXIF 資料（可能包含拍照的 GPS 位置）會全部消失
- */
-async function processImage(file: File, kind: ImageKind): Promise<Blob> {
-  const { width, height } = IMAGE_SPECS[kind];
-  const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
-
-  // 「cover」裁切：放大到填滿目標比例，再從中間裁掉多的部分
-  const scale = Math.max(width / bitmap.width, height / bitmap.height);
-  const sw = width / scale;
-  const sh = height / scale;
-  const sx = (bitmap.width - sw) / 2;
-  const sy = (bitmap.height - sh) / 2;
-  // 原圖比目標小時不硬放大（放大只會變糊）
-  const factor = Math.min(scale, 1);
-  const outW = Math.round(sw * factor);
-  const outH = Math.round(sh * factor);
-
-  const canvas = document.createElement("canvas");
-  canvas.width = outW;
-  canvas.height = outH;
-  canvas.getContext("2d")!.drawImage(bitmap, sx, sy, sw, sh, 0, 0, outW, outH);
-  bitmap.close();
-
-  const toBlob = (type: string, quality: number) =>
-    new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, quality));
-
-  // 優先存成 WebP（檔案最小）；舊版瀏覽器不支援時改存 JPEG
-  const webp = await toBlob("image/webp", 0.85);
-  if (webp && webp.type === "image/webp") return webp;
-  const jpeg = await toBlob("image/jpeg", 0.88);
-  if (!jpeg) throw new Error("encode failed");
-  return jpeg;
-}
 
 export default function ImageUploader({
   kind,
@@ -77,14 +39,13 @@ export default function ImageUploader({
     setStatus({ kind: "working", step: "processing" });
     let blob: Blob;
     try {
-      blob = await processImage(file, kind);
+      blob = await processImage(file, { mode: "crop", ...IMAGE_SPECS[kind] });
     } catch {
       return setStatus({ kind: "error", reason: "decode" }); // 例如瀏覽器讀不了的 HEIC 格式
     }
 
     setStatus({ kind: "working", step: "uploading" });
-    const ext = blob.type === "image/webp" ? "webp" : "jpg";
-    const path = `${userId}/${kind}-${Date.now()}.${ext}`; // 每次用新檔名，避免瀏覽器快取到舊圖
+        const path = `${userId}/${kind}-${Date.now()}.${extFor(blob)}`; // 每次用新檔名，避免瀏覽器快取到舊圖
 
     const supabase = createClient();
     const { error } = await supabase.storage
