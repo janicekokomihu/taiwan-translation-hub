@@ -1,0 +1,5 @@
+# 部署到 Vercel 時不要上傳的檔案（像 .gitignore 一樣）
+# 環境變數改在 Vercel 後台或部署指令設定，不上傳本機的 .env 檔案
+.env*
+node_modules
+.next
