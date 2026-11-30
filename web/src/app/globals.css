@@ -261,6 +261,7 @@ input::placeholder{color:var(--muted);opacity:.85}
 .footer-base{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding-top:20px;border-top:1px solid var(--hair);font-size:14px;color:var(--ink-2)}
 .footer-base .social{font-weight:500;text-decoration:none;color:var(--ink)}
 .footer-base .fine{margin-left:auto}
+.heart{color:var(--err);font-size:1.15em;line-height:1}  /* 愛心用狀態紅，深淺主題都清楚 */
 
 /* ═══════════ 內頁共用 ═══════════ */
 .page-intro{max-width:1200px;margin:0 auto;padding:72px 24px 40px}
@@ -556,7 +557,7 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
 .fact-hero-img img{object-fit:cover}
 .fact-main-body{padding:32px;display:grid;gap:16px}
 .fact-main-body h1{margin:0}
-.fact-full{margin:0;font-size:18px;line-height:1.7;color:var(--ink);white-space:pre-line}
+.fact-full{margin:0;font-size:18px;line-height:1.7;color:var(--ink)}
 .fact-actions{display:flex;gap:8px;align-items:center;justify-content:space-between}
 .pill.danger{color:var(--err)}
 .pill.danger:hover{background:var(--err-bg)}
@@ -565,7 +566,7 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
 .replies h2{font-size:22px}
 .reply-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .reply-list li{display:grid;gap:6px;padding-bottom:14px;border-bottom:1px solid var(--hair)}
-.reply-list p{margin:0;white-space:pre-line}
+.reply-list p{margin:0}
 .reply-form{display:grid;gap:10px}
 .reply-form textarea{width:100%;min-height:88px}
 .promote-form{display:grid;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--hair)}
@@ -741,7 +742,7 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
 .post-head.big{padding:0}
 .article-title{margin:0}
 .article-read .carousel{border-radius:16px;overflow:hidden;border:1px solid var(--tile-border)}
-.article-text{font-size:18px;line-height:1.8;white-space:pre-line;color:var(--ink)}
+.article-text{font-size:18px;line-height:1.8;color:var(--ink)}
 .sources h2{font-size:20px;margin-bottom:10px}
 .sources ol{margin:0;padding-left:22px;display:grid;gap:6px;word-break:break-all}
 
@@ -976,7 +977,7 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
 .viewer-nav.next{right:16px}
 .viewer-info{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;padding-top:32px;padding-bottom:40px}
 .viewer-main h1{font-size:clamp(28px,3vw,40px);color:#f5f5f7}
-.viewer-caption{margin:12px 0 0;color:#a1a1a6;font-size:17px;line-height:1.7;white-space:pre-line}
+.viewer-caption{margin:12px 0 0;color:#a1a1a6;font-size:17px;line-height:1.7}
 .viewer-meta{margin:0;display:grid;gap:12px}
 .viewer-meta div{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;padding-bottom:12px;border-bottom:1px solid #2c2c2e}
 .viewer-meta dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#98989d}
@@ -1038,7 +1039,7 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
 .badge.wish-open::before{background:var(--muted)}
 .badge.wish-claimed{background:var(--warn-bg);color:var(--warn)}
 .wish-q{font-size:22px;line-height:1.3}
-.wish-details{margin:0;color:var(--ink-2);white-space:pre-line}
+.wish-details{margin:0;color:var(--ink-2)}
 .wish-answer{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--ok-bg);color:var(--ink);text-decoration:none}
 .wish-answer b{font-weight:600}
 .wish-answer:hover{text-decoration:underline}
@@ -1064,6 +1065,53 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
   .wish-card{grid-template-columns:56px minmax(0,1fr);gap:12px;padding:16px}
   .wv-label{display:none}
 }
+
+/* ═══════════ Markdown 排版 ═══════════ */
+.md{overflow-wrap:anywhere}
+.md > :first-child{margin-top:0}
+.md > :last-child{margin-bottom:0}
+.md p{margin:0 0 1em}
+.md :is(h2,h3,h4,h5,h6){margin:1.6em 0 .5em;line-height:1.3}
+.md h2{font-size:1.5em} .md h3{font-size:1.25em} .md h4{font-size:1.1em} .md :is(h5,h6){font-size:1em}
+.md a{color:var(--focus);text-decoration:underline;text-underline-offset:3px}
+.md :is(ul,ol){margin:0 0 1em;padding-left:1.4em}
+.md li + li{margin-top:.3em}
+.md li > input[type="checkbox"]{margin-right:6px}
+.md blockquote{margin:0 0 1em;padding:.4em 1em;border-left:3px solid var(--hair);color:var(--ink-2);background:var(--tile);border-radius:0 10px 10px 0}
+.md code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.9em;padding:.15em .4em;border-radius:6px;background:var(--tile);border:1px solid var(--hair)}
+.md pre{margin:0 0 1em;padding:14px 16px;border-radius:12px;background:var(--tile);border:1px solid var(--hair);overflow-x:auto}
+.md pre code{padding:0;border:0;background:none;font-size:.88em}
+.md hr{border:0;border-top:1px solid var(--hair);margin:2em 0}
+.md table{width:auto;min-width:0;margin:0 0 1em;border:1px solid var(--hair);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+.md th,.md td{padding:8px 12px;border-bottom:1px solid var(--hair)}
+.md del{color:var(--muted)}
+.md-img-link{display:inline-flex;gap:6px;padding:2px 10px;border-radius:9999px;border:1px dashed var(--muted);text-decoration:none !important;font-size:.9em}
+.md-compact p{margin-bottom:.6em}
+.md-compact :is(h2,h3,h4,h5,h6){font-size:1.05em;margin:.8em 0 .3em}
+.viewer .md a{color:#4da3ff}
+.viewer .md :is(code,blockquote){background:#1c1c1e;border-color:#2c2c2e}
+
+/* Markdown 編輯器 */
+.md-editor{display:grid;gap:0;border:1px solid var(--hair);border-radius:16px;background:var(--raised);overflow:hidden}
+.md-editor.invalid{border-color:var(--err)}
+.md-editor:focus-within{border-color:var(--focus)}
+.md-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;border-bottom:1px solid var(--hair);background:var(--tile)}
+.md-tabs{display:flex;gap:2px}
+.md-tabs button,.md-tools button{height:32px;min-width:32px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--ink-2);font:500 14px/1 var(--font-body),var(--font-cjk),sans-serif;cursor:pointer}
+.md-tabs button[aria-selected="true"]{background:var(--selected);color:var(--on-selected)}
+.md-tools{display:flex;flex-wrap:wrap;gap:2px}
+.md-tools button:hover,.md-tabs button:hover:not([aria-selected="true"]){background:var(--raised);color:var(--ink)}
+.md-tools button:first-child{font-weight:800}
+.md-tools button:nth-child(2){font-style:italic;font-family:Georgia,serif}
+.md-editor textarea{width:100%;border:0;border-radius:0;background:var(--raised);padding:14px 16px;resize:vertical;min-height:140px;line-height:1.7}
+.md-editor textarea:focus-visible{outline:none}
+.md-editor .composer-body{padding:14px 16px;font-size:18px;min-height:220px}
+.md-preview{padding:14px 16px;min-height:140px;font-size:17px;line-height:1.75}
+.md-help{border-top:1px solid var(--hair);font-size:13px}
+.md-help summary{padding:8px 16px;cursor:pointer;color:var(--muted)}
+.md-help table{min-width:0;margin:0 16px 12px;width:auto;font-size:13px}
+.md-help td{padding:4px 12px 4px 0;border:0;color:var(--ink-2)}
+.md-help code{font-family:ui-monospace,"SF Mono",Menlo,monospace}
 
 /* ═══════════ 追蹤 ═══════════ */
 .follow-btn{height:38px;padding:0 18px;border-color:var(--action);background:var(--action);color:var(--on-action)}

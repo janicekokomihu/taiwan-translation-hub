@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import T from "@/components/T";
+import { stripMarkdown } from "@/lib/markdown-text";
 import { Avatar } from "@/components/ProfileCard";
 import LikeButton from "./LikeButton";
 import { toggleLike } from "@/app/fun-facts/actions";
@@ -69,7 +70,7 @@ export default function FactCard({ fact, now, loggedIn, feature = false }: {
         <h3>
           <Link href={`/fun-facts/${fact.id}`} className="stretched">{fact.title}</Link>
         </h3>
-        <p className="fact-excerpt">{fact.body}</p>
+        <p className="fact-excerpt">{stripMarkdown(fact.body)}</p>
         {fact.tags.length > 0 && (
           <ul className="tag-list" aria-label="Tags">
             {fact.tags.map((t) => (

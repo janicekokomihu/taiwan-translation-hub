@@ -24,7 +24,7 @@ export default function ReplyForm({ action, label = ["Reply", "回覆"] }: {
   return (
     <form ref={formRef} action={formAction} className="reply-form">
       <label htmlFor="reply-body" className="sr-only"><T en={label[0]} zh={label[1]} /></label>
-      <textarea id="reply-body" name="body" rows={3} maxLength={1000} required placeholder="…" />
+      <textarea id="reply-body" name="body" rows={3} maxLength={1000} required placeholder="Markdown supported · 支援 Markdown" />
       <div className="settings-actions">
         <button className="pill dark" type="submit" disabled={pending}>
           {pending ? <T en="Sending…" zh="送出中…" /> : <T en={label[0]} zh={label[1]} />}

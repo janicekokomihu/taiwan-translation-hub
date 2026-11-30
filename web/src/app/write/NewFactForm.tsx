@@ -3,6 +3,7 @@
 import { useEffect, useId, useState, useTransition } from "react";
 import Image from "next/image";
 import T from "@/components/T";
+import MarkdownEditor from "@/components/MarkdownEditor";
 import { createClient } from "@/lib/supabase/client";
 import { POST_BUCKET, POST_IMAGE_MAX_SIDE } from "@/lib/media";
 import { MAX_INPUT_BYTES, extFor, processImage } from "@/lib/image-process";
@@ -119,7 +120,7 @@ export default function NewFactForm({ userId, categories, initialTags = "" }: { 
           <label htmlFor="body"><T en="Tell us more" zh="說說看" /></label>
           <span className="count" aria-hidden="true">{body.length}/2000</span>
         </div>
-        <textarea id="body" rows={6} value={body} onChange={(e) => setBody(e.target.value)} maxLength={2000} required aria-invalid={!!fieldError("body")} />
+        <MarkdownEditor id="body" rows={6} value={body} onChange={setBody} maxLength={2000} invalid={!!fieldError("body")} />
         {fieldError("body") && <p className="field-error" role="alert"><T en="Please write something (up to 2,000 characters)." zh="請寫點內容（最多 2,000 字）。" /></p>}
       </div>
 

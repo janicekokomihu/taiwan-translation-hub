@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, useTransition } from "react";
 import Image from "next/image";
 import T from "@/components/T";
+import MarkdownEditor from "@/components/MarkdownEditor";
 import { createClient } from "@/lib/supabase/client";
 import { POST_BUCKET, POST_IMAGE_MAX_SIDE } from "@/lib/media";
 import { MAX_INPUT_BYTES, extFor, processImage } from "@/lib/image-process";
@@ -18,7 +19,6 @@ type Problem = ArticleResult | { ok: false; reason: "photo-type" | "photo-size" 
 /** 像在 IG／FB 發文一樣寫文章：先放照片、再寫內容，最後按「發表」 */
 export default function ArticleComposer({ userId, categories, wish }: { userId: string; categories: Category[]; wish?: { id: number; question: string } | null }) {
   const fileId = useId();
-  const bodyRef = useRef<HTMLTextAreaElement>(null);
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [category, setCategory] = useState("");
   const [title, setTitle] = useState(wish?.question ?? ""); // 回答願望時，先用願望的問題當標題
@@ -38,13 +38,6 @@ export default function ArticleComposer({ userId, categories, wish }: { userId: 
   useEffect(() => { photosRef.current = photos; }, [photos]);
   useEffect(() => () => photosRef.current.forEach((p) => URL.revokeObjectURL(p.preview)), []);
 
-  // 內文輸入框跟著內容自動長高（像社群 App 的輸入框）
-  function autoGrow() {
-    const el = bodyRef.current;
-    if (!el) return;
-    el.style.height = "auto";
-    el.style.height = `${el.scrollHeight}px`;
-  }
 
   // 有寫東西但還沒發表時，關掉分頁會先跳提醒
   const dirty = !!(title || body || stance || photos.length || sources.length);
@@ -214,9 +207,8 @@ export default function ArticleComposer({ userId, categories, wish }: { userId: 
         {fieldError("title") && <p className="field-error" role="alert"><T en="Title: 5–160 characters." zh="標題：5～160 字。" /></p>}
 
         <label htmlFor="a-body" className="sr-only"><T en="Your article" zh="文章內容" /></label>
-        <textarea id="a-body" ref={bodyRef} className="composer-body" value={body} rows={6} maxLength={20000}
-          onChange={(e) => { setBody(e.target.value); autoGrow(); }}
-          placeholder="What does Taiwan mean to you? Tell the story… · 臺灣對你意味著什麼？說說你的故事……" aria-invalid={fieldError("body")} />
+        <MarkdownEditor id="a-body" className="composer-body" value={body} onChange={setBody} rows={8} maxLength={20000} autoGrow
+          placeholder="What does Taiwan mean to you? Tell the story… (Markdown supported) · 臺灣對你意味著什麼？說說你的故事……（支援 Markdown）" invalid={fieldError("body")} />
         <div className="composer-meta"><span className="count">{body.length.toLocaleString()}/20,000</span></div>
         {fieldError("body") && <p className="field-error" role="alert"><T en="Please write your article." zh="請寫下文章內容。" /></p>}
       </section>

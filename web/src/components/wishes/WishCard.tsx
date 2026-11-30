@@ -1,5 +1,6 @@
 import Link from "next/link";
 import T from "@/components/T";
+import Markdown from "@/components/Markdown";
 import { Avatar } from "@/components/ProfileCard";
 import { CategoryChip } from "@/components/forum/FactCard";
 import WishVote from "./WishVote";
@@ -28,7 +29,7 @@ export default function WishCard({ wish: w, me, canClaim, isReviewer, now, rank 
           <CategoryChip category={w.category} />
         </div>
         <h3 className="wish-q">{w.question}</h3>
-        {w.details && <p className="wish-details">{w.details}</p>}
+        {w.details && <div className="wish-details"><Markdown compact>{w.details}</Markdown></div>}
 
         {w.status === "answered" && w.article && (
           <Link href={`/articles/${w.article.id}`} className="wish-answer">

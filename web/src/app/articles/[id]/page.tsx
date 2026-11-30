@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import T from "@/components/T";
+import Markdown from "@/components/Markdown";
 import { Avatar } from "@/components/ProfileCard";
 import ImageCarousel from "@/components/articles/ImageCarousel";
 import LikeButton from "@/components/forum/LikeButton";
@@ -71,7 +72,7 @@ async function ArticleDetail({ params }: { params: PageProps<"/articles/[id]">["
 
       {images.length > 0 && <ImageCarousel images={images} priority sizes="(max-width: 820px) 100vw, 760px" />}
 
-      <div className="article-text">{a.body}</div>
+      <div className="article-text"><Markdown>{a.body}</Markdown></div>
 
       {a.tags.length > 0 && <ul className="tag-list">{a.tags.map((t) => <li key={t}><span>#{t}</span></li>)}</ul>}
 
@@ -98,7 +99,7 @@ async function ArticleDetail({ params }: { params: PageProps<"/articles/[id]">["
             {comments.map((c) => (
               <li key={c.id}>
                 <AuthorLine author={c.author} createdAt={c.createdAt} now={now} />
-                <p>{c.body}</p>
+                <Markdown compact>{c.body}</Markdown>
               </li>
             ))}
           </ol>

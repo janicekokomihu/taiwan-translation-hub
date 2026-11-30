@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import T from "@/components/T";
+import Markdown from "@/components/Markdown";
 import { Avatar } from "@/components/ProfileCard";
 import DeleteButton from "@/components/forum/DeleteButton";
 import { NeedsMigration } from "@/components/forum/FactCard";
@@ -72,7 +73,7 @@ async function Viewer({ params, searchParams }: {
       <div className="wrap viewer-info">
         <div className="viewer-main">
           <h1>{photo.title}</h1>
-          {photo.caption && <p className="viewer-caption">{photo.caption}</p>}
+          {photo.caption && <div className="viewer-caption"><Markdown compact>{photo.caption}</Markdown></div>}
         </div>
         <dl className="viewer-meta">
           {pl && (

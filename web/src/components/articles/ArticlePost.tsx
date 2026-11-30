@@ -1,5 +1,6 @@
 import Link from "next/link";
 import T from "@/components/T";
+import { stripMarkdown } from "@/lib/markdown-text";
 import { Avatar } from "@/components/ProfileCard";
 import LikeButton from "@/components/forum/LikeButton";
 import { CategoryChip } from "@/components/forum/FactCard";
@@ -47,7 +48,7 @@ export default function ArticlePost({ article, now, loggedIn }: { article: Artic
         </div>
         <h3><Link href={`/articles/${a.id}`}>{a.title}</Link></h3>
         <p className="stance"><span className="label"><T en="Stance" zh="立場" /></span>{a.stance}</p>
-        <p className="post-excerpt">{a.body}</p>
+        <p className="post-excerpt">{stripMarkdown(a.body)}</p>
         {a.tags.length > 0 && (
           <ul className="tag-list" aria-label="Tags">
             {a.tags.map((t) => <li key={t}><span>#{t}</span></li>)}

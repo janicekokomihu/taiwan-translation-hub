@@ -66,7 +66,13 @@ export default function SiteFooter() {
             zh={<>© 2026 臺灣轉譯站貢獻者 · 文字採用 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a> 授權</>}
           />
         </span>
-        <span className="fine"><T en="Built in the open. Every edit is versioned." zh="公開建造，每次修改都有版本紀錄。" /></span>
+        <span className="fine">
+          {/* 愛心是裝飾，螢幕閱讀器會念出旁邊的文字「Love／愛」 */}
+          <T
+            en={<>Made with <span className="heart" aria-hidden="true">♥</span><span className="sr-only">love</span>. Built in the open. Every edit is versioned.</>}
+            zh={<>用 <span className="heart" aria-hidden="true">♥</span><span className="sr-only">愛</span> 打造。公開建造，每次修改都有版本紀錄。</>}
+          />
+        </span>
       </div>
     </footer>
   );

@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import T from "@/components/T";
+import { stripMarkdown } from "@/lib/markdown-text";
 import LikeButton from "@/components/forum/LikeButton";
 import { toggleLike } from "../fun-facts/actions";
 import { AuthorLine, NeedsMigration, StatusBadge } from "@/components/forum/FactCard";
@@ -96,7 +97,7 @@ async function Feed() {
                     ) : null}
                   </div>
                   <h2><Link href={`/fun-facts/${f.id}`}>{f.title}</Link></h2>
-                  <p className="fy-text">{f.body}</p>
+                  <p className="fy-text">{stripMarkdown(f.body)}</p>
                   <div className="fact-foot">
                     <AuthorLine author={f.author} createdAt={f.createdAt} now={now} />
                     <span className="fact-stats">

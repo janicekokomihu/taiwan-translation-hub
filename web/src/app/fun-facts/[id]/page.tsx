@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import T from "@/components/T";
+import Markdown from "@/components/Markdown";
 import LikeButton from "@/components/forum/LikeButton";
 import ReplyForm from "@/components/forum/ReplyForm";
 import DeleteButton from "@/components/forum/DeleteButton";
@@ -69,7 +70,7 @@ async function FactDetail({ params }: { params: PageProps<"/fun-facts/[id]">["pa
               <FollowButton id={fact.author.id} following={followsAuthor} loggedIn={!!user} action={toggleAuthorFollow} compact />
             )}
           </div>
-          <p className="fact-full">{fact.body}</p>
+          <div className="fact-full"><Markdown>{fact.body}</Markdown></div>
           {fact.tags.length > 0 && (
             <ul className="tag-list" aria-label="Tags">
               {fact.tags.map((t) => <li key={t}><Link href={`/fun-facts?tag=${encodeURIComponent(t)}`}>#{t}</Link></li>)}
@@ -111,7 +112,7 @@ async function FactDetail({ params }: { params: PageProps<"/fun-facts/[id]">["pa
               {replies.map((r) => (
                 <li key={r.id}>
                   <AuthorLine author={r.author} createdAt={r.createdAt} now={now} />
-                  <p>{r.body}</p>
+                  <Markdown compact>{r.body}</Markdown>
                 </li>
               ))}
             </ol>
