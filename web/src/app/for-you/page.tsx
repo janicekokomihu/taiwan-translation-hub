@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import T from "@/components/T";
 import LikeButton from "@/components/forum/LikeButton";
+import { toggleLike } from "../fun-facts/actions";
 import { AuthorLine, NeedsMigration, StatusBadge } from "@/components/forum/FactCard";
 import { getCurrentUser } from "@/lib/auth";
 import { getCategories, getFollows, listFacts, rankForYou } from "@/lib/forum";
@@ -66,7 +67,7 @@ async function Feed() {
       {ranked.length === 0 ? (
         <div className="empty fy-empty">
           <p><b><T en="Nothing to show yet." zh="目前還沒有內容。" /></b></p>
-          <div className="cta"><Link className="pill dark" href={user ? "/fun-facts/new" : "/login"}><T en="Share the first fun fact" zh="分享第一則 Fun Fact" /></Link></div>
+          <div className="cta"><Link className="pill dark" href={user ? "/write?type=fact" : "/login"}><T en="Share the first fun fact" zh="分享第一則 Fun Fact" /></Link></div>
         </div>
       ) : (
         <div className="fy-feed" aria-label="For You feed">
@@ -91,7 +92,7 @@ async function Feed() {
                   <div className="fact-foot">
                     <AuthorLine author={f.author} createdAt={f.createdAt} now={now} />
                     <span className="fact-stats">
-                      <LikeButton factId={f.id} liked={f.likedByMe} count={f.likeCount} loggedIn={!!user} />
+                      <LikeButton id={f.id} liked={f.likedByMe} count={f.likeCount} loggedIn={!!user} action={toggleLike} />
                       <Link className="reply-count" href={`/fun-facts/${f.id}`}>💬 {f.replyCount}</Link>
                     </span>
                   </div>

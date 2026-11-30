@@ -5,15 +5,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import T from "@/components/T";
 import LikeButton from "@/components/forum/LikeButton";
+import ReplyForm from "@/components/forum/ReplyForm";
+import DeleteButton from "@/components/forum/DeleteButton";
+import { addReply, deleteFact, toggleLike } from "../actions";
 import { AuthorLine, CategoryChip, NeedsMigration, StatusBadge } from "@/components/forum/FactCard";
 import { getCurrentUser } from "@/lib/auth";
 import { getFact } from "@/lib/forum";
 import { requestTime } from "@/lib/time";
 import { can } from "@/lib/roles";
 import { POST_BUCKET, publicImageUrl } from "@/lib/media";
-import ReplyForm from "./ReplyForm";
 import PromoteForm from "./PromoteForm";
-import DeleteButton from "./DeleteButton";
 
 export const metadata: Metadata = { title: "Fun fact · 趣聞" };
 
@@ -72,8 +73,8 @@ async function FactDetail({ params }: { params: PageProps<"/fun-facts/[id]">["pa
             </p>
           )}
           <div className="fact-actions">
-            <LikeButton factId={fact.id} liked={fact.likedByMe} count={fact.likeCount} loggedIn={!!user} />
-            {(isAuthor || isReviewer) && <DeleteButton factId={fact.id} />}
+            <LikeButton id={fact.id} liked={fact.likedByMe} count={fact.likeCount} loggedIn={!!user} action={toggleLike} />
+            {(isAuthor || isReviewer) && <DeleteButton action={deleteFact.bind(null, fact.id)} />}
           </div>
         </div>
       </article>
@@ -107,7 +108,7 @@ async function FactDetail({ params }: { params: PageProps<"/fun-facts/[id]">["pa
             </ol>
           )}
           {user ? (
-            <ReplyForm factId={fact.id} />
+            <ReplyForm action={addReply.bind(null, fact.id)} />
           ) : (
             <Link className="pill line" href="/login"><T en="Log in to reply" zh="登入後回覆" /></Link>
           )}

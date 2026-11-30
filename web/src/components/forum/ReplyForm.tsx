@@ -2,11 +2,18 @@
 
 import { useActionState, useEffect, useRef } from "react";
 import T from "@/components/T";
-import { addReply, type ReplyState } from "../actions";
 
-export default function ReplyForm({ factId }: { factId: number }) {
-  // bind：先把 factId 「綁」進 Server Action，表單只需要送出回覆內容
-  const [state, formAction, pending] = useActionState<ReplyState, FormData>(addReply.bind(null, factId), { status: "idle" });
+type State = { status: "idle" | "sent" | "invalid" | "failed" };
+
+/**
+ * 回覆／留言輸入框（Fun Fact 與文章共用）。
+ * action：已經「綁好」貼文 id 的 Server Action（在伺服器元件用 .bind(null, id) 產生）
+ */
+export default function ReplyForm({ action, label = ["Reply", "回覆"] }: {
+  action: (prev: State, formData: FormData) => Promise<State>;
+  label?: [en: string, zh: string];
+}) {
+  const [state, formAction, pending] = useActionState<State, FormData>(action, { status: "idle" });
   const formRef = useRef<HTMLFormElement>(null);
 
   // 送出成功後清空輸入框
@@ -16,11 +23,11 @@ export default function ReplyForm({ factId }: { factId: number }) {
 
   return (
     <form ref={formRef} action={formAction} className="reply-form">
-      <label htmlFor="reply-body" className="sr-only"><T en="Your reply" zh="你的回覆" /></label>
+      <label htmlFor="reply-body" className="sr-only"><T en={label[0]} zh={label[1]} /></label>
       <textarea id="reply-body" name="body" rows={3} maxLength={1000} required placeholder="…" />
       <div className="settings-actions">
         <button className="pill dark" type="submit" disabled={pending}>
-          {pending ? <T en="Sending…" zh="送出中…" /> : <T en="Reply" zh="回覆" />}
+          {pending ? <T en="Sending…" zh="送出中…" /> : <T en={label[0]} zh={label[1]} />}
         </button>
         {state.status === "invalid" && <span className="field-error" role="alert"><T en="1–1,000 characters." zh="1～1,000 個字。" /></span>}
         {state.status === "failed" && <span className="field-error" role="alert"><T en="Couldn’t send. Try again." zh="送出失敗，請再試一次。" /></span>}

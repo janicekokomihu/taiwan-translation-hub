@@ -232,7 +232,7 @@ export default function Home() {
             />
           </p>
           <div className="actions">
-            <Link className="pill light" href="/contribute"><T en="Start writing" zh="開始撰寫" /></Link>
+            <Link className="pill light" href="/write"><T en="Start writing" zh="開始撰寫" /></Link>
             <Link className="pill ghost-inverse" href="/login"><T en="Log in" zh="登入" /></Link>
           </div>
         </div>

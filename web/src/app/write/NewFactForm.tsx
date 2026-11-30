@@ -8,7 +8,7 @@ import { POST_BUCKET, POST_IMAGE_MAX_SIDE } from "@/lib/media";
 import { MAX_INPUT_BYTES, extFor, processImage } from "@/lib/image-process";
 import { normalizeTags } from "@/lib/tags";
 import type { Category } from "@/lib/forum";
-import { createFact, type NewFactResult } from "../actions";
+import { createFact, type NewFactResult } from "../fun-facts/actions";
 
 type Problem = NewFactResult | { ok: false; reason: "image-type" | "image-size" | "image-decode" | "upload" };
 

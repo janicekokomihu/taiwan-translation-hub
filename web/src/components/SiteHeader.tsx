@@ -25,7 +25,12 @@ export default function SiteHeader() {
           <Suspense fallback={<span className="pill line auth-placeholder" aria-hidden="true" />}>
             <AuthLink />
           </Suspense>
-          <Link className="pill dark hide-narrow" href="/contribute">
+          {/* 手機版：空間小，改成一個「＋」按鈕，像社群 App */}
+          <Link className="pill dark icon show-narrow" href="/write">
+            <span aria-hidden="true">＋</span>
+            <span className="sr-only"><T en="Start writing" zh="開始撰寫" /></span>
+          </Link>
+          <Link className="pill dark hide-narrow" href="/write">
             <T en="Start writing" zh="開始撰寫" />
           </Link>
         </div>

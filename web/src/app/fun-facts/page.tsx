@@ -69,7 +69,7 @@ async function Forum({ searchParams }: { searchParams: PageProps<"/fun-facts">["
           {user && can(user.role, "manageCategories") && (
             <Link className="pill quiet" href="/fun-facts/categories"><T en="Manage categories" zh="管理類別" /></Link>
           )}
-          <Link className="pill dark" href={user ? "/fun-facts/new" : "/login"}>
+          <Link className="pill dark" href={user ? "/write?type=fact" : "/login"}>
             <T en="+ New fun fact" zh="+ 分享 Fun Fact" />
           </Link>
         </div>
@@ -87,7 +87,7 @@ async function Forum({ searchParams }: { searchParams: PageProps<"/fun-facts">["
           <p><b><T en="No fun facts here yet." zh="這裡還沒有 Fun Fact。" /></b></p>
           <p className="muted"><T en="Heard something surprising about Taiwan? Share it, with a photo if you have one." zh="聽說過什麼關於臺灣的驚人小事？分享出來吧，有照片更好。" /></p>
           <div className="cta">
-            <Link className="pill dark" href={user ? "/fun-facts/new" : "/login"}><T en="Share the first one" zh="分享第一則" /></Link>
+            <Link className="pill dark" href={user ? "/write?type=fact" : "/login"}><T en="Share the first one" zh="分享第一則" /></Link>
           </div>
         </div>
       ) : (

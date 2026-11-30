@@ -3,6 +3,7 @@ import Link from "next/link";
 import T from "@/components/T";
 import { Avatar } from "@/components/ProfileCard";
 import LikeButton from "./LikeButton";
+import { toggleLike } from "@/app/fun-facts/actions";
 import { POST_BUCKET, publicImageUrl } from "@/lib/media";
 import { timeAgo } from "@/lib/time";
 import type { Fact } from "@/lib/forum";
@@ -79,7 +80,7 @@ export default function FactCard({ fact, now, loggedIn, feature = false }: {
         <div className="fact-foot">
           <AuthorLine author={fact.author} createdAt={fact.createdAt} now={now} />
           <span className="fact-stats">
-            <LikeButton factId={fact.id} liked={fact.likedByMe} count={fact.likeCount} loggedIn={loggedIn} />
+            <LikeButton id={fact.id} liked={fact.likedByMe} count={fact.likeCount} loggedIn={loggedIn} action={toggleLike} />
             <span className="reply-count" title="Replies">💬 {fact.replyCount}</span>
           </span>
         </div>
@@ -88,15 +89,15 @@ export default function FactCard({ fact, now, loggedIn, feature = false }: {
   );
 }
 
-/** 資料表還不存在時顯示的提示 */
+/** 資料表還不存在（migration 還沒執行）時顯示的提示 */
 export function NeedsMigration() {
   return (
     <div className="empty">
-      <p><b><T en="The forum database isn’t set up yet." zh="論壇資料庫還沒設定好。" /></b></p>
+      <p><b><T en="The database isn’t fully set up yet." zh="資料庫還沒完全設定好。" /></b></p>
       <p className="muted">
         <T
-          en="Run migration 2 (fun_fact_forum.sql) in the Supabase SQL Editor, then refresh."
-          zh="請到 Supabase 的 SQL Editor 執行 Migration 2（fun_fact_forum.sql），再重新整理。"
+          en="Run the migration files in web/supabase/migrations, in order (1 → 5), in the Supabase SQL Editor, then refresh."
+          zh="請到 Supabase 的 SQL Editor，依序（1 → 5）執行 web/supabase/migrations 裡的檔案，再重新整理。"
         />
       </p>
     </div>
