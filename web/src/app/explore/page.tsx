@@ -12,6 +12,7 @@ import {
   PLACES, PLACE_BY_SLUG, REGION_LABELS, REGION_ORDER, TYPE_LABELS, shortEn, wikiUrl, type Place,
 } from "@/content/places";
 import { HIGHLIGHTS, TYPE_INFO } from "@/content/place-notes";
+import { SCOPED_PLACES } from "@/content/travel";
 
 const ISSUES = "https://github.com/janicekokomihu/taiwan-translation-hub/issues/new";
 const TYPE_ORDER = ["municipality", "county", "city"] as const;
@@ -155,6 +156,9 @@ async function PlacePanel({ place, count }: { place: Place; count: number }) {
         <a className="pill line" href={wikiUrl("zh", place.wikiZh)} target="_blank" rel="noopener noreferrer">維基百科（中文）↗</a>
         <a className="pill line" href={wikiUrl("en", place.wikiEn)} target="_blank" rel="noopener noreferrer">Wikipedia (EN) ↗</a>
       </div>
+      {SCOPED_PLACES.includes(place.slug) && (
+        <Link className="text-link" href={`/travel?place=${place.slug}`}>🧳 <T en="Travel kit for this city →" zh="這個城市的旅行工具箱 →" /></Link>
+      )}
 
       <div className="place-section">
         <span className="label"><T en={`On this site · ${count}`} zh={`站上內容 · ${count}`} /></span>

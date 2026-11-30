@@ -10,6 +10,7 @@ const columns = [
       { href: "/articles", label: ["Articles", "專題文章"] },
       { href: "/cards", label: ["Knowledge Cards", "知識卡"] },
       { href: "/fun-facts", label: ["Fun Facts", "趣聞"] },
+      { href: "/travel", label: ["Travel kit", "旅行工具箱"] },
     ],
   },
   {

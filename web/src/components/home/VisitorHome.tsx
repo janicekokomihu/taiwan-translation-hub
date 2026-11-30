@@ -119,6 +119,9 @@ export default function VisitorHome() {
               <li key={t.icon}><span className="tip-icon" aria-hidden="true">{t.icon}</span><T en={t.text[0]} zh={t.text[1]} /></li>
             ))}
           </ul>
+          <Link className="pill dark" href="/travel" style={{ justifySelf: "start" }}>
+            <span aria-hidden="true">🧳</span> <T en="Open the travel kit: transport, apps & emergency numbers" zh="打開旅行工具箱：交通、App 與緊急電話" />
+          </Link>
         </div>
       </section>
 
