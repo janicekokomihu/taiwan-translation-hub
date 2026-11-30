@@ -70,6 +70,27 @@ h3 .badge{margin:0 0 0 8px;vertical-align:middle}
 .layer-card.plain .go{color:var(--accent)}
 .layer-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.08);border-color:var(--c,var(--accent))}
 
+/* 頁首右側：登入連結＋語言按鈕 */
+.header-actions{display:flex;align-items:center;gap:12px}
+.auth-link{font-size:14px;font-weight:700;text-decoration:none;color:var(--ink)}
+.auth-link:hover{color:var(--accent)}
+.auth-link.placeholder{display:inline-block;width:64px}
+
+/* 表單 */
+.form{display:grid;gap:10px;max-width:440px}
+.form label{font-weight:700;font-size:15px}
+.form input{font:inherit;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.form input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.form .btn{cursor:pointer;justify-self:start;font-family:inherit}
+.form .btn:disabled{opacity:.6;cursor:wait}
+.muted{color:var(--muted);font-size:15px}
+
+/* 提示訊息：成功（ok）／錯誤（err） */
+.notice{border-radius:12px;padding:14px 18px;max-width:560px}
+.notice p{margin:0 0 6px}
+.notice.ok{background:var(--accent-soft);border:1px solid var(--accent)}
+.notice.err{background:var(--warm-soft);border:1px solid var(--warm);color:var(--ink)}
+
 /* 「尚無內容」提示框 */
 .empty{border:1.5px dashed var(--line);border-radius:14px;padding:32px 24px;text-align:center;background:var(--surface)}
 .empty p{margin:0 0 6px}
