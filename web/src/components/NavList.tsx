@@ -27,7 +27,9 @@ const groups: { key: string; set?: [en: string, zh: string]; items: NavItem[] }[
  * pathname 為 null 時不標示目前頁面 —— 用在 Suspense 等待期間，先顯示連結本身。
  */
 export default function NavList({ pathname }: { pathname: string | null }) {
-  const isActive = (href: string) => !!pathname && (pathname === href || pathname.startsWith(href + "/"));
+  // 「我想知道」（/wishes）屬於專題文章區，所以也讓「專題文章」反白
+  const isActive = (href: string) =>
+    !!pathname && (pathname === href || pathname.startsWith(href + "/") || (href === "/articles" && pathname.startsWith("/wishes")));
 
   return (
     <nav className="full" aria-label="Main">

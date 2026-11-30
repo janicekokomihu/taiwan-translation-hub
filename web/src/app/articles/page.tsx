@@ -10,6 +10,8 @@ import { listArticles } from "@/lib/articles";
 import { publicImageUrl } from "@/lib/media";
 import { requestTime } from "@/lib/time";
 import { layers } from "@/content/layers";
+import ArticlesTabs from "@/components/articles/ArticlesTabs";
+import { listWishes } from "@/lib/wishes";
 
 export const metadata: Metadata = { title: "Articles · 專題文章" };
 
@@ -18,6 +20,7 @@ const articleLayer = layers[0];
 export default function ArticlesPage() {
   return (
     <main className="wrap articles">
+      <ArticlesTabs current="articles" />
       <Suspense fallback={<p className="muted" style={{ padding: "48px 0" }}><T en="Loading articles…" zh="正在載入文章…" /></p>}>
         <Feed />
       </Suspense>
@@ -29,6 +32,7 @@ async function Feed() {
   const user = await getCurrentUser();
   const result = await listArticles({ userId: user?.id ?? null });
   const now = requestTime();
+  const hotWishes = await listWishes({ sort: "hot", userId: user?.id ?? null, now, limit: 3 });
 
   return (
     <div className="articles-layout">
@@ -63,6 +67,25 @@ async function Feed() {
         <ul className="side-rules">
           {articleLayer.points.map(([en, zh]) => <li key={en}><T en={en} zh={zh} /></li>)}
         </ul>
+        {/* 熱門願望：大家最想知道的題目，主筆可以挑來寫 */}
+        {hotWishes.ok && (
+          <div className="side-wishes">
+            <span className="label"><T en="Most wanted topics" zh="大家最想知道" /></span>
+            {hotWishes.data.length === 0 ? (
+              <p className="muted"><T en="No wishes yet." zh="還沒有願望。" /></p>
+            ) : (
+              <ol>
+                {hotWishes.data.map((w) => (
+                  <li key={w.id}>
+                    <span className="sw-votes">▲ {w.votes}</span>
+                    <Link href="/wishes">{w.question}</Link>
+                  </li>
+                ))}
+              </ol>
+            )}
+            <Link className="text-link" href="/wishes"><T en="Ask or vote →" zh="許願或投票 →" /></Link>
+          </div>
+        )}
       </aside>
     </div>
   );

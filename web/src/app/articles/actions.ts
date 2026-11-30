@@ -29,6 +29,7 @@ export type ArticleInput = {
   tags: string;
   sources: string[];
   images: { path: string; alt: string }[]; // 瀏覽器已上傳好的圖片，依顯示順序
+  wishId?: number | null; // 這篇文章是在回答「我想知道」裡的哪個願望
 };
 
 export type ArticleField = "category" | "title" | "stance" | "body" | "sources" | "images";
@@ -105,6 +106,13 @@ export async function createArticle(input: ArticleInput): Promise<ArticleResult>
       await cleanupImages();
       return { ok: false, field: "images", reason: "failed" };
     }
+  }
+
+  // 3. 如果是回答某個願望：把願望標記為已解答，並連到這篇文章（資料庫函式會檢查權限）
+  if (input.wishId) {
+    const { error: wishError } = await supabase.rpc("answer_wish", { wid: input.wishId, aid: data.id });
+    if (wishError) console.error("answer_wish:", wishError.message); // 失敗不影響文章本身
+    revalidatePath("/wishes");
   }
 
   refresh();

@@ -12,6 +12,7 @@ import { publicImageUrl } from "@/lib/media";
 import ArticleComposer from "./ArticleComposer";
 import NewFactForm from "./NewFactForm";
 import PhotoComposer from "./PhotoComposer";
+import { getWish } from "@/lib/wishes";
 import { PLACE_BY_SLUG } from "@/content/places";
 import { normalizeTags } from "@/lib/tags";
 
@@ -41,6 +42,11 @@ async function Studio({ searchParams }: { searchParams: PageProps<"/write">["sea
 
   // ?tag=臺南：從地圖頁過來時，預先填好標籤
   const initialTags = typeof sp.tag === "string" ? normalizeTags(sp.tag).map((t) => `#${t}`).join(" ") : "";
+
+  // ?wish=12：從「我想知道」按「現在開始寫」進來 —— 只有還開放、或由自己認領的願望才帶入
+  const wishId = typeof sp.wish === "string" && /^\d+$/.test(sp.wish) ? Number(sp.wish) : null;
+  const w = wishId ? await getWish(wishId) : null;
+  const wish = w && (w.status === "open" || (w.status === "claimed" && w.claimedBy === user.id)) ? { id: w.id, question: w.question } : null;
 
   const cats = await getCategories();
   const [roleEn, roleZh] = ROLE_LABELS[user.role];
@@ -83,7 +89,7 @@ async function Studio({ searchParams }: { searchParams: PageProps<"/write">["sea
       ) : type === "fact" ? (
         <NewFactForm userId={user.id} categories={cats.data} initialTags={initialTags} />
       ) : canArticle ? (
-        <ArticleComposer userId={user.id} categories={cats.data} />
+        <ArticleComposer userId={user.id} categories={cats.data} wish={wish} />
       ) : (
         // 還不是主筆：說明原因，並提供其他參與方式
         <div className="tile locked">

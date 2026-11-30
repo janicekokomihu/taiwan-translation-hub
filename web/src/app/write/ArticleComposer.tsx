@@ -16,12 +16,12 @@ type Photo = { id: string; file: File; preview: string; alt: string };
 type Problem = ArticleResult | { ok: false; reason: "photo-type" | "photo-size" | "photo-decode" | "upload" | "too-many" };
 
 /** 像在 IG／FB 發文一樣寫文章：先放照片、再寫內容，最後按「發表」 */
-export default function ArticleComposer({ userId, categories }: { userId: string; categories: Category[] }) {
+export default function ArticleComposer({ userId, categories, wish }: { userId: string; categories: Category[]; wish?: { id: number; question: string } | null }) {
   const fileId = useId();
   const bodyRef = useRef<HTMLTextAreaElement>(null);
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [category, setCategory] = useState("");
-  const [title, setTitle] = useState("");
+  const [title, setTitle] = useState(wish?.question ?? ""); // 回答願望時，先用願望的問題當標題
   const [body, setBody] = useState("");
   const [stance, setStance] = useState("");
   const [sourceDraft, setSourceDraft] = useState("");
@@ -134,7 +134,7 @@ export default function ArticleComposer({ userId, categories }: { userId: string
     // 2. 存文章。成功的話伺服器會直接帶你到新文章的頁面
     setStep("saving");
     startTransition(async () => {
-      const result = await createArticle({ category, title, stance, body, tags, sources, images: uploaded });
+      const result = await createArticle({ category, title, stance, body, tags, sources, images: uploaded, wishId: wish?.id ?? null });
       if (result && !result.ok) {
         setProblem(result);
         setStep("idle");
@@ -147,6 +147,12 @@ export default function ArticleComposer({ userId, categories }: { userId: string
 
   return (
     <form className="composer" onSubmit={onSubmit} noValidate>
+      {wish && (
+        <div className="wish-banner">
+          <span aria-hidden="true">💡</span>
+          <span><T en="You’re answering a wish:" zh="你正在回答一個願望：" /> <b>{wish.question}</b></span>
+        </div>
+      )}
       {/* ① 照片：最先、最大 —— 像 IG 一樣先選圖 */}
       <section className="composer-photos" aria-label="Photos">
         {photos.length === 0 ? (
