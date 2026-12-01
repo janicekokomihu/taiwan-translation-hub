@@ -4,7 +4,7 @@
 
 臺灣轉譯站是一個開放共編的知識平台。它借用維基百科「人人可編、版本可溯、來源可查」的運作原理，但發表的主體不是中立條目，而是**詮釋臺灣的專題文章**：把散落在學術論文、檔案、田野與地方記憶中的臺灣學知識，**轉譯**成一般讀者讀得懂、願意讀、也能參與討論的文字。
 
-- 📖 網站：<https://janicekokomihu.github.io/taiwan-translation-hub/>
+- 📖 網站：<https://taiwan-translation-hub.vercel.app>
 - ✍️ 參與編輯：請見 [編輯指南 CONTRIBUTING.md](CONTRIBUTING.md)
 - 🗂 專題文章：請見 [articles/](articles/)
 
