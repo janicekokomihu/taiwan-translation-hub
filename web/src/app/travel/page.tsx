@@ -51,7 +51,7 @@ async function Kit({ searchParams }: { searchParams: PageProps<"/travel">["searc
       </nav>
       {place && (
         <p className="filter-note">
-          <T en={`Showing nationwide resources plus ones for ${shortEn(place)}.`} zh={`顯示全臺通用，以及${place.zh}專屬的資源。`} />
+          <T en="Showing nationwide resources plus ones for {place}." zh="顯示全臺通用，以及{place}專屬的資源。" vars={{ place: [shortEn(place), place.zh] }} />
         </p>
       )}
 
@@ -73,7 +73,7 @@ async function Kit({ searchParams }: { searchParams: PageProps<"/travel">["searc
 
       <footer className="travel-foot tile">
         <p>
-          <T en={`Links checked on ${CHECKED_ON}. Services change, so double-check before you rely on one.`} zh={`連結檢查日期：${CHECKED_ON}。服務內容可能變動，使用前請再確認。`} />
+          <T en="Links checked on {date}. Services change, so double-check before you rely on one." zh="連結檢查日期：{date}。服務內容可能變動，使用前請再確認。" vars={{ date: CHECKED_ON }} />
         </p>
         <a className="pill line" href={SUGGEST} target="_blank" rel="noopener noreferrer"><T en="Suggest a resource or report a broken link" zh="建議新資源或回報失效連結" /></a>
       </footer>

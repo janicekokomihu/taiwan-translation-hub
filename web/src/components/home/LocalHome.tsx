@@ -62,7 +62,7 @@ export default async function LocalHome() {
         <div className="tile raised local-welcome">
           <span className="sign-tag"><span aria-hidden="true">🏠</span> <T en="Arrivals · Residents" zh="入境 · 本國旅客" /></span>
           <h1 id="local-title" className="display-xl">
-            {name ? <T en={`Welcome home, ${name}.`} zh={`歡迎回家，${name}。`} /> : <T en="Welcome home." zh="歡迎回家。" />}
+            {name ? <T en="Welcome home, {name}." zh="歡迎回家，{name}。" vars={{ name }} /> : <T en="Welcome home." zh="歡迎回家。" />}
           </h1>
           <p className="lead">
             <T en="Here’s what has departed since you were last here, and where stories are still waiting." zh="這是你不在時出發的新內容，還有正在等待故事的地方。" />
@@ -124,7 +124,7 @@ export default async function LocalHome() {
             <div>
               <h2 id="waiting-title"><T en="Places waiting for stories" zh="等待故事的地方" /></h2>
               <p className="muted">
-                <T en={`${waiting.length} of 22 places have no posts yet. Know one well? Share something about it.`} zh={`22 個縣市中，還有 ${waiting.length} 個沒有任何貼文。熟悉哪裡嗎？分享一點關於它的事吧。`} />
+                <T en="{n} of 22 places have no posts yet. Know one well? Share something about it." zh="22 個縣市中，還有 {n} 個沒有任何貼文。熟悉哪裡嗎？分享一點關於它的事吧。" vars={{ n: waiting.length }} />
               </p>
             </div>
             <ul className="waiting-chips">

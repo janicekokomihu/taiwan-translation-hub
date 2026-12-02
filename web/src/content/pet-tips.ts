@@ -41,8 +41,8 @@ export const PET_GUIDES: PetGuide[] = [
         cta: ["Open the map", "打開地圖"],
       },
       {
-        en: "You can switch languages anytime with 🌐 EN｜中 at the top, and flip light/dark mode right beside it.",
-        zh: "隨時可以用上方的 🌐 EN｜中 切換語言，旁邊的按鈕可以切換淺色／深色模式。",
+        en: "You can switch languages anytime with the 🌐 menu at the top, and flip light/dark mode right beside it.",
+        zh: "隨時可以用上方的 🌐 選單切換語言，旁邊的按鈕可以切換淺色／深色模式。",
       },
     ],
   },

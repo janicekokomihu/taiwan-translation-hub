@@ -24,13 +24,13 @@ export const metadata: Metadata = {
 };
 
 // 在畫面出現「之前」執行，避免先閃一下錯的語言或主題：
-// 1. 標記 JS 可用  2. 套用上次選的語言  3. 套用上次選的主題（沒選過就跟隨系統設定）
+// 1. 標記 JS 可用  2. 套用上次選的語言（英、中、日、韓、法）  3. 套用上次選的主題（沒選過就跟隨系統設定）
 const initScript = `
 var d = document.documentElement;
 d.classList.add('js');
 try {
   var lang = localStorage.getItem('lang');
-  if (lang === 'en' || lang === 'zh-Hant-TW') d.lang = lang;
+  if (['en', 'zh-Hant-TW', 'ja', 'ko', 'fr'].indexOf(lang) >= 0) d.lang = lang;
   var theme = localStorage.getItem('theme');
   if (theme !== 'light' && theme !== 'dark') {
     theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';

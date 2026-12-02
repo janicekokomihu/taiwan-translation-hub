@@ -1,5 +1,7 @@
 "use client";
 
+import { t } from "@/i18n/dict";
+import { useLang } from "@/i18n/useLang";
 import { useEffect, useId, useState, useTransition } from "react";
 import Image from "next/image";
 import T from "@/components/T";
@@ -13,6 +15,7 @@ type Problem = PhotoResult | { ok: false; reason: "no-photo" | "photo-type" | "p
 
 /** 分享一張臺灣風景照：照片最大、最先，再補上標題、地點與故事 */
 export default function PhotoComposer({ userId, initialPlace = "" }: { userId: string; initialPlace?: string }) {
+  const lang = useLang();
   const fileId = useId();
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
@@ -108,11 +111,11 @@ export default function PhotoComposer({ userId, initialPlace = "" }: { userId: s
       <section className="composer-text">
         <label htmlFor="p-title" className="sr-only"><T en="Title" zh="標題" /></label>
         <input id="p-title" className="composer-title" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80}
-          placeholder="Title · 標題（例：清晨的龜山島）" aria-invalid={fieldError("title")} />
+          placeholder={t(lang, "Title (e.g. Guishan Island at dawn)", "標題（例：清晨的龜山島）")} aria-invalid={fieldError("title")} />
         {fieldError("title") && <p className="field-error" role="alert"><T en="Give your photo a title." zh="請幫照片取個標題。" /></p>}
         <label htmlFor="p-caption" className="sr-only"><T en="Story" zh="故事" /></label>
         <textarea id="p-caption" className="composer-body short" value={caption} onChange={(e) => setCaption(e.target.value)} maxLength={600} rows={3}
-          placeholder="The story behind it (optional) · 這張照片背後的故事（選填）" />
+          placeholder={t(lang, "The story behind it (optional)", "這張照片背後的故事（選填）")} />
       </section>
 
       {/* ③ 地點、描述、日期 */}
@@ -145,7 +148,7 @@ export default function PhotoComposer({ userId, initialPlace = "" }: { userId: s
           <div className="row-main">
             <label htmlFor="p-alt"><T en="Describe the photo" zh="描述這張照片" /> <span className="req">*</span></label>
             <input id="p-alt" value={alt} onChange={(e) => setAlt(e.target.value)} maxLength={200} aria-invalid={fieldError("alt")}
-              placeholder="e.g. Fishing boats at dawn with Guishan Island behind" />
+              placeholder={t(lang, "e.g. Fishing boats at dawn with Guishan Island behind", "例：清晨的漁船，背後是龜山島")} />
             <p className="fine"><T en="Read aloud to people who can’t see the image." zh="會念給看不到圖片的人聽。" /></p>
             {fieldError("alt") && <p className="field-error" role="alert"><T en="Please describe the photo." zh="請描述這張照片。" /></p>}
           </div>

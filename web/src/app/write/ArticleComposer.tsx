@@ -1,5 +1,7 @@
 "use client";
 
+import { t } from "@/i18n/dict";
+import { useLang } from "@/i18n/useLang";
 import { useEffect, useId, useRef, useState, useTransition } from "react";
 import Image from "next/image";
 import T from "@/components/T";
@@ -18,6 +20,7 @@ type Problem = ArticleResult | { ok: false; reason: "photo-type" | "photo-size" 
 
 /** 像在 IG／FB 發文一樣寫文章：先放照片、再寫內容，最後按「發表」 */
 export default function ArticleComposer({ userId, categories, wish }: { userId: string; categories: Category[]; wish?: { id: number; question: string } | null }) {
+  const lang = useLang();
   const fileId = useId();
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [category, setCategory] = useState("");
@@ -166,9 +169,9 @@ export default function ArticleComposer({ userId, categories, wish }: { userId: 
                     <Image src={p.preview} alt="" fill unoptimized sizes="240px" />
                     {i === 0 && <span className="photo-cover-tag"><T en="Cover" zh="封面" /></span>}
                   </div>
-                  <label className="sr-only" htmlFor={`alt-${p.id}`}><T en={`Describe photo ${i + 1}`} zh={`描述第 ${i + 1} 張照片`} /></label>
+                  <label className="sr-only" htmlFor={`alt-${p.id}`}><T en="Describe photo {n}" zh="描述第 {n} 張照片" vars={{ n: i + 1 }} /></label>
                   <input id={`alt-${p.id}`} className="photo-alt" value={p.alt} maxLength={200}
-                    placeholder={`Describe photo ${i + 1} · 描述照片`}
+                    placeholder={`${t(lang, "Describe photo", "描述照片")} ${i + 1}`}
                     aria-invalid={fieldError("images") && !p.alt.trim()}
                     onChange={(e) => setPhotos((all) => all.map((x) => (x.id === p.id ? { ...x, alt: e.target.value } : x)))} />
                   <div className="photo-tools">
@@ -203,12 +206,12 @@ export default function ArticleComposer({ userId, categories, wish }: { userId: 
       <section className="composer-text">
         <label htmlFor="a-title" className="sr-only"><T en="Title" zh="標題" /></label>
         <input id="a-title" className="composer-title" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={160}
-          placeholder="Title · 標題" aria-invalid={fieldError("title")} />
+          placeholder={t(lang, "Title", "標題")} aria-invalid={fieldError("title")} />
         {fieldError("title") && <p className="field-error" role="alert"><T en="Title: 5–160 characters." zh="標題：5～160 字。" /></p>}
 
         <label htmlFor="a-body" className="sr-only"><T en="Your article" zh="文章內容" /></label>
         <MarkdownEditor id="a-body" className="composer-body" value={body} onChange={setBody} rows={8} maxLength={20000} autoGrow
-          placeholder="What does Taiwan mean to you? Tell the story… (Markdown supported) · 臺灣對你意味著什麼？說說你的故事……（支援 Markdown）" invalid={fieldError("body")} />
+          placeholder={t(lang, "What does Taiwan mean to you? Tell the story… (Markdown supported)", "臺灣對你意味著什麼？說說你的故事……（支援 Markdown）")} invalid={fieldError("body")} />
         <div className="composer-meta"><span className="count">{body.length.toLocaleString()}/20,000</span></div>
         {fieldError("body") && <p className="field-error" role="alert"><T en="Please write your article." zh="請寫下文章內容。" /></p>}
       </section>
@@ -220,7 +223,7 @@ export default function ArticleComposer({ userId, categories, wish }: { userId: 
           <div className="row-main">
             <label htmlFor="a-stance"><T en="Your stance" zh="你的立場" /> <span className="req">*</span></label>
             <input id="a-stance" value={stance} onChange={(e) => setStance(e.target.value)} maxLength={280}
-              placeholder="One line: where do you stand? · 一句話說明你的立場" aria-invalid={fieldError("stance")} />
+              placeholder={t(lang, "One line: where do you stand?", "一句話說明你的立場")} aria-invalid={fieldError("stance")} />
             {fieldError("stance") && <p className="field-error" role="alert"><T en="State your position in 5–280 characters." zh="請用 5～280 字說明立場。" /></p>}
           </div>
         </div>
@@ -280,7 +283,7 @@ export default function ArticleComposer({ userId, categories, wish }: { userId: 
       <div className="composer-bar">
         <span className="fine"><T en="Signed with your name · CC BY-SA 4.0" zh="以你的名字署名・CC BY-SA 4.0 授權" /></span>
         <button className="pill dark composer-post" type="submit" disabled={busy}>
-          {step === "photos" ? <T en={`Uploading ${progress}/${photos.length}…`} zh={`上傳照片 ${progress}/${photos.length}…`} />
+          {step === "photos" ? <T en="Uploading {done}/{total}…" zh="上傳照片 {done}/{total}…" vars={{ done: progress, total: photos.length }} />
             : step === "saving" ? <T en="Publishing…" zh="發表中…" />
             : <T en="Publish" zh="發表" />}
         </button>

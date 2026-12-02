@@ -2,6 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 import T from "@/components/T";
+import { LANGS } from "@/i18n/langs";
+import { chooseLang } from "@/i18n/useLang";
 
 /*
  * 語言與主題設定存在「這個瀏覽器」裡（localStorage），換裝置要重新選一次。
@@ -46,8 +48,7 @@ export default function PreferencesPanel() {
   const [lang, theme] = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot).split("|");
 
   function setLang(next: string) {
-    document.documentElement.lang = next;
-    save("lang", next);
+    chooseLang(next as (typeof LANGS)[number]["code"]);
   }
 
   function setTheme(next: string) {
@@ -65,8 +66,11 @@ export default function PreferencesPanel() {
     <div className="prefs">
       <fieldset className="segmented">
         <legend><T en="Language" zh="語言" /></legend>
-        <Option name="lang" value="en" current={lang} onPick={setLang}>English</Option>
-        <Option name="lang" value="zh-Hant-TW" current={lang} onPick={setLang}>中文</Option>
+        {LANGS.map((l) => (
+          <Option key={l.code} name="lang" value={l.code} current={lang} onPick={setLang}>
+            <span lang={l.code}>{l.label}</span>
+          </Option>
+        ))}
       </fieldset>
 
       <fieldset className="segmented">

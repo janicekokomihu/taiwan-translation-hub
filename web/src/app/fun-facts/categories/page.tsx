@@ -39,7 +39,7 @@ async function Manage() {
   return (
     <div className="wrap bento">
       <div className="tile cat-list-tile">
-        <span className="label"><T en={`${cats.data.length} categories`} zh={`共 ${cats.data.length} 個類別`} /></span>
+        <span className="label"><T en="{n} categories" zh="共 {n} 個類別" vars={{ n: cats.data.length }} /></span>
         <ul className="cat-list">
           {cats.data.map((c) => (
             <li key={c.slug}>

@@ -73,8 +73,9 @@ async function Feed() {
     <div className="following-feed">
       <p className="muted following-summary">
         <T
-          en={`Newest posts from ${following.authorIds.length} writer${following.authorIds.length === 1 ? "" : "s"} and ${following.categories.length} topic${following.categories.length === 1 ? "" : "s"} you follow.`}
-          zh={`你追蹤的 ${following.authorIds.length} 位作者、${following.categories.length} 個主題的最新貼文。`}
+          en="Newest posts from the writers ({writers}) and topics ({topics}) you follow."
+          zh="你追蹤的 {writers} 位作者、{topics} 個主題的最新貼文。"
+          vars={{ writers: following.authorIds.length, topics: following.categories.length }}
         />{" "}
         <Link className="text-link" href="/account#following"><T en="Manage" zh="管理" /></Link>
       </p>

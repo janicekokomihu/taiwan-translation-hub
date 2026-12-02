@@ -1,5 +1,7 @@
 "use client";
 
+import { t } from "@/i18n/dict";
+import { useLang } from "@/i18n/useLang";
 import { useEffect, useId, useState, useTransition } from "react";
 import Image from "next/image";
 import T from "@/components/T";
@@ -14,6 +16,7 @@ import { createFact, type NewFactResult } from "../fun-facts/actions";
 type Problem = NewFactResult | { ok: false; reason: "image-type" | "image-size" | "image-decode" | "upload" };
 
 export default function NewFactForm({ userId, categories, initialTags = "" }: { userId: string; categories: Category[]; initialTags?: string }) {
+  const lang = useLang();
   const fileId = useId();
   const [category, setCategory] = useState("");
   const [title, setTitle] = useState("");
@@ -111,7 +114,7 @@ export default function NewFactForm({ userId, categories, initialTags = "" }: { 
           <span className="count" aria-hidden="true">{title.length}/120</span>
         </div>
         <input id="title" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} required
-          placeholder="e.g. Taiwan has over 200 mountains above 3,000 m" aria-invalid={!!fieldError("title")} />
+          placeholder={t(lang, "e.g. Taiwan has over 200 mountains above 3,000 m", "例：臺灣有超過 200 座 3,000 公尺以上的高山")} aria-invalid={!!fieldError("title")} />
         {fieldError("title") && <p className="field-error" role="alert"><T en="3–120 characters." zh="3～120 個字。" /></p>}
       </div>
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import T from "@/components/T";
+import TimeAgo from "@/components/TimeAgo";
 import { stripMarkdown } from "@/lib/markdown-text";
 import { Avatar } from "@/components/ProfileCard";
 import LikeButton from "@/components/forum/LikeButton";
@@ -8,7 +9,6 @@ import ImageCarousel from "./ImageCarousel";
 import { toggleArticleLike } from "@/app/articles/actions";
 import { POST_BUCKET, publicImageUrl } from "@/lib/media";
 import { ROLE_LABELS, ROLES, type Role } from "@/lib/roles";
-import { timeAgo } from "@/lib/time";
 import type { Article } from "@/lib/articles";
 
 /** 動態牆上的一篇文章：長得像社群貼文 —— 作者列、圖片輪播、互動列、標題與立場 */
@@ -30,7 +30,7 @@ export default function ArticlePost({ article, now, loggedIn }: { article: Artic
           <span className="post-sub">
             {role && <T en={role[0]} zh={role[1]} />}
             <span aria-hidden="true"> · </span>
-            <time dateTime={a.createdAt}><T en={timeAgo(a.createdAt, now, "en")} zh={timeAgo(a.createdAt, now, "zh-Hant-TW")} /></time>
+            <TimeAgo iso={a.createdAt} now={now} />
           </span>
         </div>
         <CategoryChip category={a.category} />
@@ -43,7 +43,7 @@ export default function ArticlePost({ article, now, loggedIn }: { article: Artic
           <LikeButton id={a.id} liked={a.likedByMe} count={a.likeCount} loggedIn={loggedIn} action={toggleArticleLike} />
           <Link className="reply-count" href={`/articles/${a.id}#comments`}>💬 {a.commentCount}</Link>
           <span className="source-count">
-            <T en={`${a.sources.length} source${a.sources.length === 1 ? "" : "s"}`} zh={`${a.sources.length} 個出處`} />
+            {a.sources.length === 1 ? <T en="1 source" zh="1 個出處" /> : <T en="{n} sources" zh="{n} 個出處" vars={{ n: a.sources.length }} />}
           </span>
         </div>
         <h3><Link href={`/articles/${a.id}`}>{a.title}</Link></h3>

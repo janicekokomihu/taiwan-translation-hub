@@ -86,7 +86,7 @@ h3{font-size:22px;line-height:1.25}
 .display-xl{font-size:clamp(52px,5.6vw,80px);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
 .display-l{font-size:clamp(40px,4.4vw,60px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
 /* 中文標題不需要負字距，否則會擠 */
-:is(h1,h2,h3) [lang="zh-Hant-TW"]{letter-spacing:0}
+:is(h1,h2,h3) :is([lang="zh-Hant-TW"],[lang="ja"],[lang="ko"]){letter-spacing:0}
 .lead{font-size:19px;line-height:1.55;color:var(--ink-2);max-width:34em;margin:0;text-wrap:pretty}
 .muted{color:var(--muted)}
 .fine{font-size:13px;color:var(--muted);margin:0}
@@ -124,14 +124,17 @@ h3{font-size:22px;line-height:1.25}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 20px/1 var(--font-display),var(--font-cjk),sans-serif;letter-spacing:-.01em}
 .brand small{font:400 14px/1 var(--font-body),var(--font-cjk),sans-serif;color:var(--muted);letter-spacing:0;margin-left:4px}
 .mark{flex:none;width:28px;height:28px;border-radius:8px;background:var(--ink);color:var(--ground);display:grid;place-items:center;font:500 14px/1 var(--font-cjk),sans-serif}
-/* 語言切換：🌐 EN｜中 分段控制（需要 JavaScript 才能切換，所以沒有 JS 時隱藏） */
-.lang-seg{display:none;align-items:center;gap:2px;height:44px;padding:3px 4px 3px 10px;border:1px solid var(--hair);border-radius:9999px;background:var(--raised)}
-.js .lang-seg{display:inline-flex}
-.lang-globe{font-size:15px;margin-right:4px;filter:grayscale(1)}
-.lang-seg button{height:36px;min-width:40px;padding:0 10px;border:0;border-radius:9999px;background:none;color:var(--ink-2);font:500 14px/1 var(--font-body),var(--font-cjk),sans-serif;cursor:pointer}
-.lang-seg button:hover{color:var(--ink);background:var(--tile)}
-html[lang="en"] .lang-seg [data-v="en"],
-html[lang="zh-Hant-TW"] .lang-seg [data-v="zh-Hant-TW"]{background:var(--selected);color:var(--on-selected)}
+/* 語言選單：🌐＋目前語言名稱（需要 JavaScript 才能切換，所以沒有 JS 時隱藏） */
+.lang-select{position:relative;display:none;align-items:center;height:44px;border:1px solid var(--hair);border-radius:9999px;background:var(--raised)}
+.js .lang-select{display:inline-flex}
+.lang-select:hover{border-color:var(--ink-2)}
+.lang-select:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+.lang-globe{position:absolute;left:10px;font-size:14px;filter:grayscale(1);pointer-events:none}
+.lang-caret{position:absolute;right:10px;font-size:10px;color:var(--muted);pointer-events:none}
+/* field-sizing:content：選單寬度剛好等於「目前語言」的字（支援的瀏覽器；其他瀏覽器以最長的語言名稱為寬度） */
+.lang-select select{appearance:none;-webkit-appearance:none;field-sizing:content;height:100%;padding:0 22px 0 30px;border:0;border-radius:9999px;background:transparent;color:var(--ink);font:500 14px/1 var(--font-body),var(--font-cjk),sans-serif;cursor:pointer}
+.lang-select select:focus{outline:none}
+.lang-select option{color:#141314;background:#fff}
 
 /* 主選單：For You｜［三層知識］｜關於 */
 nav.full{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
@@ -257,7 +260,7 @@ input::placeholder{color:var(--muted);opacity:.85}
 .footer-cols a{text-decoration:none;color:var(--ink-2)}
 .footer-cols a:hover{color:var(--ink);text-decoration:underline}
 .wordmark{margin:56px 0 24px;font:500 clamp(34px,7.7vw,112px)/1 var(--font-display),var(--font-cjk),sans-serif;letter-spacing:-.045em;white-space:nowrap;overflow:hidden}
-.wordmark [lang="zh-Hant-TW"]{letter-spacing:0}
+.wordmark :is([lang="zh-Hant-TW"],[lang="ja"],[lang="ko"]){letter-spacing:0}
 .footer-base{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding-top:20px;border-top:1px solid var(--hair);font-size:14px;color:var(--ink-2)}
 .footer-base .social{font-weight:500;text-decoration:none;color:var(--ink)}
 .footer-base .fine{margin-left:auto}
@@ -381,7 +384,7 @@ td.hl{color:var(--ink);font-weight:500}
 }
 @media (max-width:560px){
   /* 很窄的螢幕：頁首只留「轉」字標誌，把空間讓給按鈕 */
-  .brand > span[lang]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .brand > span[data-t]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
   .brand .mark{width:36px;height:36px;font-size:17px}
   .brandrow .actions{gap:6px}
 }
@@ -1174,9 +1177,20 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
 .follow-list li{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center}
 @media (max-width:820px){.following-authors,.following-topics{grid-column:1 / -1}}
 
-/* ---------- 雙語：整頁 <html lang> 是哪一種語言，就藏起另一種語言的文字 ---------- */
-html[lang="en"] body [lang="zh-Hant-TW"]{display:none}
-html[lang="zh-Hant-TW"] body [lang="en"]{display:none}
+/* ---------- 多語顯示：<html lang> 是哪一種語言，就只留下 data-t 包含那個語言的文字 ----------
+   <T> 元件會在每個 span 標上 data-t，例如沒有日文翻譯時，英文那個 span 是 data-t="en ja"（日文模式顯示英文） */
+html[lang="en"] body [data-t]:not([data-t~="en"]),
+html[lang="zh-Hant-TW"] body [data-t]:not([data-t~="zh-Hant-TW"]),
+html[lang="ja"] body [data-t]:not([data-t~="ja"]),
+html[lang="ko"] body [data-t]:not([data-t~="ko"]),
+html[lang="fr"] body [data-t]:not([data-t~="fr"]){display:none}
+
+/* 日文、韓文用各自的字型：日文用中文字型會出現中文字形，韓文字母則不在中文字型裡。
+   使用作業系統內建字型（Mac／iPhone 的 Hiragino、Apple SD Gothic Neo；Windows 的 Yu Gothic、Malgun Gothic），不用額外下載 */
+html[lang="ja"]{--font-cjk:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo","Noto Sans JP",sans-serif}
+html[lang="ko"]{--font-cjk:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+:lang(ja){font-family:var(--font-body),"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif}
+:lang(ko){font-family:var(--font-body),"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
 
 /* ---------- 捲動淡入：純 CSS 的「捲動驅動動畫」（scroll-driven animation） ----------
    animation-timeline: view() 讓動畫進度跟著「元素進入畫面的程度」走，不需要任何 JavaScript。

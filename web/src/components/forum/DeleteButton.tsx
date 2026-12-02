@@ -1,5 +1,7 @@
 "use client";
 
+import { t } from "@/i18n/dict";
+import { useLang } from "@/i18n/useLang";
 import { useTransition } from "react";
 import T from "@/components/T";
 
@@ -8,11 +10,11 @@ import T from "@/components/T";
  * action：已經「綁好」貼文 id 的 Server Action
  */
 export default function DeleteButton({ action }: { action: () => Promise<void> }) {
+  const lang = useLang();
   const [pending, startTransition] = useTransition();
 
   function onClick() {
-    const en = document.documentElement.lang === "en";
-    const msg = en ? "Delete this post and its photos? This can’t be undone." : "確定要刪除這則貼文和照片嗎？刪除後無法復原。";
+    const msg = t(lang, "Delete this post and its photos? This can’t be undone.", "確定要刪除這則貼文和照片嗎？刪除後無法復原。");
     if (!window.confirm(msg)) return;
     startTransition(() => action());
   }

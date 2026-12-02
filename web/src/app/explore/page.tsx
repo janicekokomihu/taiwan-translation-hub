@@ -128,19 +128,19 @@ async function PlacePanel({ place, count }: { place: Place; count: number }) {
     <div className="tile place-panel">
       <span className="label"><T en={regionEn} zh={regionZh} /></span>
       <h2 className="place-name">
-        <span lang="zh-Hant-TW">{place.zh}</span>
-        <span lang="en">{place.en}</span>
+        <T en={place.en} zh={place.zh} />
       </h2>
       <p className="place-alt muted">
-        <span lang="en">{place.zh}</span>
-        <span lang="zh-Hant-TW">{place.en}</span>
+        {/* 副標：中文模式顯示英文名，其他語言都附上中文原名 */}
+        <span lang="zh-Hant-TW" data-t="en ja ko fr">{place.zh}</span>
+        <span lang="en" data-t="zh-Hant-TW">{place.en}</span>
         <span aria-hidden="true"> · </span>
         <T en={typeEn} zh={typeZh} />
       </p>
 
       {/* 「直轄市是什麼？」—— <details> 是原生的展開／收合元件，不需要 JavaScript */}
       <details className="type-explain">
-        <summary><T en={`What is a ${typeEn.toLowerCase()}?`} zh={`什麼是「${typeZh}」？`} /></summary>
+        <summary><T en="What is a {type}?" zh="什麼是「{type}」？" vars={{ type: [typeEn.toLowerCase(), typeZh] }} /></summary>
         <p><T en={TYPE_INFO[place.type].what[0]} zh={TYPE_INFO[place.type].what[1]} /></p>
       </details>
 
@@ -167,7 +167,7 @@ async function PlacePanel({ place, count }: { place: Place; count: number }) {
       )}
 
       <div className="place-section">
-        <span className="label"><T en={`On this site · ${count}`} zh={`站上內容 · ${count}`} /></span>
+        <span className="label"><T en="On this site · {n}" zh="站上內容 · {n}" vars={{ n: count }} /></span>
         {articles.ok && articles.data.length > 0 && (
           <ul className="place-posts">
             {articles.data.map((a) => (
@@ -192,8 +192,9 @@ async function PlacePanel({ place, count }: { place: Place; count: number }) {
         {count === 0 && (
           <p className="muted">
             <T
-              en={`Nothing about ${place.en} yet. Be the first to share something about this place.`}
-              zh={`還沒有關於${place.zh}的內容，來當第一個分享的人吧。`}
+              en="Nothing about {place} yet. Be the first to share something about this place."
+              zh="還沒有關於{place}的內容，來當第一個分享的人吧。"
+              vars={{ place: [place.en, place.zh] }}
             />
           </p>
         )}
@@ -201,7 +202,7 @@ async function PlacePanel({ place, count }: { place: Place; count: number }) {
 
       <div className="actions">
         <Link className="pill dark" href={user ? `/write?type=fact&tag=${encodeURIComponent(shareTag)}` : "/login"}>
-          <T en={`Share a fun fact about ${place.en.replace(/ \(Matsu\)$/, "")}`} zh={`分享一則關於${place.zh}的 Fun Fact`} />
+          <T en="Share a fun fact about {place}" zh="分享一則關於{place}的 Fun Fact" vars={{ place: [shortEn(place), place.zh] }} />
         </Link>
         {count > 0 && (
           <Link className="text-link" href={`/fun-facts?tag=${encodeURIComponent(shareTag)}`}><T en="See all →" zh="看全部 →" /></Link>
@@ -209,8 +210,9 @@ async function PlacePanel({ place, count }: { place: Place; count: number }) {
       </div>
       <p className="fine">
         <T
-          en={`Posts count here when tagged ${place.tags.slice(0, 3).map((t) => "#" + t).join(" ")}…`}
-          zh={`貼文加上 ${place.tags.slice(0, 3).map((t) => "#" + t).join(" ")} 等標籤，就會出現在這裡。`}
+          en="Posts count here when tagged {tags}…"
+          zh="貼文加上 {tags} 等標籤，就會出現在這裡。"
+          vars={{ tags: place.tags.slice(0, 3).map((t) => "#" + t).join(" ") }}
         />
       </p>
     </div>

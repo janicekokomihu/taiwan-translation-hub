@@ -44,7 +44,7 @@ async function AccountContent() {
     <>
       <PageIntro
         eyebrow={<T en="My account" zh="我的帳號" />}
-        title={name ? <T en={`Hi, ${name}!`} zh={`嗨，${name}！`} /> : <T en="Welcome!" zh="歡迎！" />}
+        title={name ? <T en="Hi, {name}!" zh="嗨，{name}！" vars={{ name }} /> : <T en="Welcome!" zh="歡迎！" />}
         lead={<T en={<>Logged in as <strong>{user.email}</strong> (only you can see this).</>} zh={<>你以 <strong>{user.email}</strong> 登入（只有你看得到）。</>} />}
       >
         <div className="cta">
@@ -108,7 +108,7 @@ async function AccountContent() {
       <section id="following" aria-labelledby="following-title">
         <div className="wrap bento">
           <div className="tile following-authors">
-            <h2 id="following-title" className="label"><T en={`Writers you follow · ${followedAuthors.length}`} zh={`追蹤的作者 · ${followedAuthors.length}`} /></h2>
+            <h2 id="following-title" className="label"><T en="Writers you follow · {n}" zh="追蹤的作者 · {n}" vars={{ n: followedAuthors.length }} /></h2>
             {followedAuthors.length === 0 ? (
               <p className="muted"><T en="Tap Follow on a writer’s profile or posts." zh="在作者的個人頁或貼文上按「追蹤」。" /></p>
             ) : (
@@ -124,7 +124,7 @@ async function AccountContent() {
             )}
           </div>
           <div className="tile following-topics">
-            <span className="label"><T en={`Topics you follow · ${topics.size}`} zh={`追蹤的主題 · ${topics.size}`} /></span>
+            <span className="label"><T en="Topics you follow · {n}" zh="追蹤的主題 · {n}" vars={{ n: topics.size }} /></span>
             {cats.ok ? (
               <div className="follow-chips">
                 {cats.data.map((c) => <FollowChip key={c.slug} category={c} following={topics.has(c.slug)} />)}

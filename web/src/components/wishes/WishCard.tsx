@@ -1,12 +1,12 @@
 import Link from "next/link";
 import T from "@/components/T";
+import TimeAgo from "@/components/TimeAgo";
 import Markdown from "@/components/Markdown";
 import { Avatar } from "@/components/ProfileCard";
 import { CategoryChip } from "@/components/forum/FactCard";
 import WishVote from "./WishVote";
 import { claimWish, deleteWish, unclaimWish } from "@/app/wishes/actions";
 import { publicImageUrl } from "@/lib/media";
-import { timeAgo } from "@/lib/time";
 import type { Wish } from "@/lib/wishes";
 
 /** 一個願望：左邊投票、右邊問題，下方是狀態與可以做的動作 */
@@ -24,7 +24,7 @@ export default function WishCard({ wish: w, me, canClaim, isReviewer, now, rank 
           {rank !== undefined && rank < 3 && <span className="wish-rank">#{rank + 1}</span>}
           {/* 狀態：開放／撰寫中／已解答（顏色只用在狀態上） */}
           {w.status === "open" && <span className="badge wish-open"><T en="Open" zh="等待解答" /></span>}
-          {w.status === "claimed" && <span className="badge wish-claimed"><T en={`Being written by ${w.claimer?.name ?? "an author"}`} zh={`${w.claimer?.name ?? "主筆"} 撰寫中`} /></span>}
+          {w.status === "claimed" && <span className="badge wish-claimed">{w.claimer?.name ? <T en="Being written by {name}" zh="{name} 撰寫中" vars={{ name: w.claimer.name }} /> : <T en="Being written by an author" zh="主筆撰寫中" />}</span>}
           {w.status === "answered" && <span className="badge verified"><T en="Answered" zh="已解答" /></span>}
           <CategoryChip category={w.category} />
         </div>
@@ -42,7 +42,7 @@ export default function WishCard({ wish: w, me, canClaim, isReviewer, now, rank 
             <Avatar name={w.asker?.name ?? null} url={publicImageUrl(w.asker?.avatarPath)} size={24} />
             <span className="muted">
               <T en="Asked by" zh="提問：" /> {w.asker ? <Link href={`/people/${w.asker.id}`} className="author-name">{w.asker.name || <T en="a member" zh="一位成員" />}</Link> : <T en="a former member" zh="已離開的成員" />}
-              {" · "}<time dateTime={w.createdAt}><T en={timeAgo(w.createdAt, now, "en")} zh={timeAgo(w.createdAt, now, "zh-Hant-TW")} /></time>
+              {" · "}<TimeAgo iso={w.createdAt} now={now} />
             </span>
           </span>
           <span className="wish-actions">

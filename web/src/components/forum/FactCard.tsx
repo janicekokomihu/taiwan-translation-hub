@@ -40,7 +40,7 @@ export function AuthorLine({ author, createdAt, now }: { author: Fact["author"];
       )}
       <span className="muted">·</span>
       <time dateTime={createdAt} className="muted">
-        <T en={timeAgo(createdAt, now, "en")} zh={timeAgo(createdAt, now, "zh-Hant-TW")} />
+        <T en={timeAgo(createdAt, now, "en")} zh={timeAgo(createdAt, now, "zh-Hant-TW")} ja={timeAgo(createdAt, now, "ja")} ko={timeAgo(createdAt, now, "ko")} fr={timeAgo(createdAt, now, "fr")} />
       </time>
     </span>
   );

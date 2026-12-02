@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import T from "@/components/T";
+import TimeAgo from "@/components/TimeAgo";
 import Markdown from "@/components/Markdown";
 import { Avatar } from "@/components/ProfileCard";
 import ImageCarousel from "@/components/articles/ImageCarousel";
@@ -14,7 +15,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { getArticle } from "@/lib/articles";
 import { POST_BUCKET, publicImageUrl } from "@/lib/media";
 import { ROLE_LABELS, ROLES, can, type Role } from "@/lib/roles";
-import { requestTime, timeAgo } from "@/lib/time";
+import { requestTime } from "@/lib/time";
 import { addComment, deleteArticle, toggleArticleLike } from "../actions";
 import FollowButton from "@/components/FollowButton";
 import { getFollowedAuthors } from "@/lib/follows";
@@ -58,7 +59,7 @@ async function ArticleDetail({ params }: { params: PageProps<"/articles/[id]">["
           {a.author ? <Link href={`/people/${a.author.id}`} className="author-name">{a.author.name || <T en="Unnamed member" zh="未命名成員" />}</Link> : null}
           <span className="post-sub">
             {role && <T en={role[0]} zh={role[1]} />}<span aria-hidden="true"> · </span>
-            <time dateTime={a.createdAt}><T en={timeAgo(a.createdAt, now, "en")} zh={timeAgo(a.createdAt, now, "zh-Hant-TW")} /></time>
+            <TimeAgo iso={a.createdAt} now={now} />
           </span>
         </div>
         {a.author && a.author.id !== user?.id && (
@@ -91,7 +92,7 @@ async function ArticleDetail({ params }: { params: PageProps<"/articles/[id]">["
       </div>
 
       <section id="comments" className="tile replies" aria-labelledby="comments-title">
-        <h2 id="comments-title"><T en={`Comments (${comments.length})`} zh={`留言（${comments.length}）`} /></h2>
+        <h2 id="comments-title"><T en="Comments ({n})" zh="留言（{n}）" vars={{ n: comments.length }} /></h2>
         {comments.length === 0 ? (
           <p className="muted"><T en="No comments yet. Add a perspective, a source, or a question." zh="還沒有留言。補充觀點、出處或提問吧。" /></p>
         ) : (

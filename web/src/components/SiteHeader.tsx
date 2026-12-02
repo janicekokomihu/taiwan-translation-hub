@@ -15,8 +15,8 @@ export default function SiteHeader() {
         {/* Link 是 Next.js 的連結元件：站內換頁不必重新載入整個網頁 */}
         <Link className="brand" href="/">
           <span className="mark" aria-hidden="true">轉</span>
-          <span lang="en">Taiwan Translation Hub <small>臺灣轉譯站</small></span>
-          <span lang="zh-Hant-TW">臺灣轉譯站 <small>Taiwan Translation Hub</small></span>
+          <span lang="en" data-t="en ja ko fr">Taiwan Translation Hub <small>臺灣轉譯站</small></span>
+          <span lang="zh-Hant-TW" data-t="zh-Hant-TW">臺灣轉譯站 <small>Taiwan Translation Hub</small></span>
         </Link>
         <div className="actions">
           <ThemeToggle />

@@ -51,7 +51,7 @@ async function Person({ params }: { params: PageProps<"/people/[id]">["params"] 
       {/* 追蹤人數（只顯示數字）＋追蹤按鈕 */}
       <div className="person-follow">
         <span>
-          <b>{followers}</b> <T en={followers === 1 ? "follower" : "followers"} zh="位追蹤者" />
+          <b>{followers}</b> {followers === 1 ? <T en="follower" zh="位追蹤者" /> : <T en="followers" zh="位追蹤者" />}
         </span>
         {isSelf ? (
           <span className="muted"><T en="This is you" zh="這是你" /></span>

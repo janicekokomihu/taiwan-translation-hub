@@ -38,7 +38,7 @@ export default function LayerPage({ layer }: { layer: Layer }) {
 
       <section>
         <div className="wrap">
-          <h2><T en={`All ${nameEn}`} zh={`所有${nameZh}`} /></h2>
+          <h2><T en="All {name}" zh="所有{name}" vars={{ name: [nameEn, nameZh] }} /></h2>
           <div className="empty">
             <p><T en="Nothing here yet. Be the first to write one!" zh="這裡還沒有內容，歡迎成為第一位作者！" /></p>
             <p className="muted">

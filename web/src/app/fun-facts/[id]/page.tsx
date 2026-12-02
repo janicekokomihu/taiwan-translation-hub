@@ -104,7 +104,7 @@ async function FactDetail({ params }: { params: PageProps<"/fun-facts/[id]">["pa
         )}
 
         <section className="tile replies" aria-labelledby="replies-title">
-          <h2 id="replies-title"><T en={`Replies (${replies.length})`} zh={`回覆（${replies.length}）`} /></h2>
+          <h2 id="replies-title"><T en="Replies ({n})" zh="回覆（{n}）" vars={{ n: replies.length }} /></h2>
           {replies.length === 0 ? (
             <p className="muted"><T en="No replies yet. Start the conversation." zh="還沒有回覆，來開個頭吧。" /></p>
           ) : (

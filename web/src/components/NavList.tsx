@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { lookup } from "@/i18n/dict";
+import { DICT_LANGS } from "@/i18n/langs";
 
 type NavItem = { href: string; en: string; zh: string };
 
@@ -38,21 +40,36 @@ export default function NavList({ pathname }: { pathname: string | null }) {
         <ul key={g.key} className={`nav-group nav-${g.key}`} aria-label={g.set ? g.set[0] : undefined}>
           {g.set && (
             <li className="nav-set-label" aria-hidden="true">
-              <span lang="en">{g.set[0]}</span>
-              <span lang="zh-Hant-TW">{g.set[1]}</span>
+              <Label en={g.set[0]} zh={g.set[1]} />
             </li>
           )}
           {g.items.map((l) => (
             <li key={l.href}>
               <Link href={l.href} aria-current={isActive(l.href) ? "page" : undefined}>
                 {g.key === "you" && <span className="nav-spark" aria-hidden="true">✦</span>}
-                <span lang="en">{l.en} <small>{l.zh}</small></span>
-                <span lang="zh-Hant-TW">{l.zh} <small>{l.en}</small></span>
+                <Label en={l.en} zh={l.zh} withSub />
               </Link>
             </li>
           ))}
         </ul>
       ))}
     </nav>
+  );
+}
+
+/**
+ * 選單文字：目前語言為主，旁邊小字附上中文（中文模式則附英文）。
+ * 日、韓、法文查字典，查不到就顯示英文。
+ */
+function Label({ en, zh, withSub = false }: { en: string; zh: string; withSub?: boolean }) {
+  const missing = DICT_LANGS.filter((l) => !lookup(l, en));
+  return (
+    <>
+      <span lang="en" data-t={["en", ...missing].join(" ")}>{en}{withSub && <> <small lang="zh-Hant-TW">{zh}</small></>}</span>
+      <span lang="zh-Hant-TW" data-t="zh-Hant-TW">{zh}{withSub && <> <small lang="en">{en}</small></>}</span>
+      {DICT_LANGS.filter((l) => lookup(l, en)).map((l) => (
+        <span key={l} lang={l} data-t={l}>{lookup(l, en)}{withSub && <> <small lang="zh-Hant-TW">{zh}</small></>}</span>
+      ))}
+    </>
   );
 }

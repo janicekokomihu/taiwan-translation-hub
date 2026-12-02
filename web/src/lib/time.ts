@@ -1,3 +1,5 @@
+import type { Lang } from "@/i18n/langs";
+
 // 「3 小時前」這類相對時間。Intl.RelativeTimeFormat 是瀏覽器與 Node 內建的多語系格式工具
 
 const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
@@ -9,13 +11,15 @@ const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
   ["minute", 60],
 ];
 
-export function timeAgo(iso: string, now: number, locale: "en" | "zh-Hant-TW"): string {
+const JUST_NOW: Record<Lang, string> = { en: "just now", "zh-Hant-TW": "剛剛", ja: "たった今", ko: "방금", fr: "à l’instant" };
+
+export function timeAgo(iso: string, now: number, locale: Lang): string {
   const seconds = Math.round((new Date(iso).getTime() - now) / 1000); // 過去的時間是負數
   const fmt = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
   for (const [unit, size] of UNITS) {
     if (Math.abs(seconds) >= size) return fmt.format(Math.round(seconds / size), unit);
   }
-  return locale === "en" ? "just now" : "剛剛";
+  return JUST_NOW[locale];
 }
 
 /**

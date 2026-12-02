@@ -55,7 +55,7 @@ async function Gallery({ searchParams }: { searchParams: PageProps<"/album">["se
         <div className="wrap">
           <div className="empty album-empty">
             <p className="album-empty-icon" aria-hidden="true">📷</p>
-            <p><b>{place ? <T en={`No photos of ${PLACE_BY_SLUG.get(place)!.en} yet.`} zh={`還沒有${PLACE_BY_SLUG.get(place)!.zh}的照片。`} /> : <T en="The album is waiting for its first photo." zh="相簿正在等待第一張照片。" />}</b></p>
+            <p><b>{place ? <T en="No photos of {place} yet." zh="還沒有{place}的照片。" vars={{ place: [PLACE_BY_SLUG.get(place)!.en, PLACE_BY_SLUG.get(place)!.zh] }} /> : <T en="The album is waiting for its first photo." zh="相簿正在等待第一張照片。" />}</b></p>
             <p className="muted"><T en="Took a photo of Taiwan you love? Share it, credited to you." zh="拍過喜歡的臺灣風景嗎？分享出來，會署上你的名字。" /></p>
             <div className="cta"><Link className="pill dark" href={shareHref}><T en="Share the first photo" zh="分享第一張照片" /></Link></div>
           </div>

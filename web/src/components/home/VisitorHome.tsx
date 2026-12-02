@@ -34,7 +34,7 @@ const gates = [
 // 旅遊小提示：像入境時拿到的那張說明卡
 const tips = [
   { icon: "🔓", text: ["No account needed to read. Log in only when you want to write or comment.", "閱讀不需要帳號；想寫東西或留言時再登入就好。"] },
-  { icon: "🌐", text: ["Switch between English and 中文 anytime with the 🌐 button at the top.", "隨時用上方的 🌐 按鈕切換 English／中文。"] },
+  { icon: "🌐", text: ["Switch languages anytime with the 🌐 menu at the top.", "隨時用上方的 🌐 選單切換語言。"] },
   { icon: "🏷", text: ["“Unverified” means no source yet, not “wrong”. Help verify it if you know one.", "「未查證」代表還沒有出處，不代表是錯的；知道出處的話歡迎補上。"] },
   { icon: "✦", text: ["Found something you like? Follow the writer or topic, and it’ll show up in your feed.", "看到喜歡的內容？追蹤作者或主題，之後就會出現在你的動態裡。"] },
 ] as const;
@@ -100,7 +100,7 @@ export default function VisitorHome() {
                   <span className="gate-no"><T en="Gate" zh="登機門" /> {g.gate}</span>
                   <span className="gate-icon" aria-hidden="true">{g.icon}</span>
                 </span>
-                <span className="gate-step muted"><T en={`Stop ${i + 1} of 3`} zh={`第 ${i + 1} 站，共 3 站`} /></span>
+                <span className="gate-step muted"><T en="Stop {n} of 3" zh="第 {n} 站，共 3 站" vars={{ n: i + 1 }} /></span>
                 <h3><T en={g.title[0]} zh={g.title[1]} /></h3>
                 <p className="muted"><T en={g.text[0]} zh={g.text[1]} /></p>
                 <span className="go"><T en={g.go[0]} zh={g.go[1]} /> <span aria-hidden="true">→</span></span>
