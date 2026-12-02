@@ -4,6 +4,8 @@ import { Host_Grotesk, Instrument_Sans, Noto_Sans_TC } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import WebPet from "@/components/pet/WebPet";
+import T from "@/components/T";
+import { A11Y_INIT } from "@/lib/a11y";
 import "./globals.css";
 
 // 標題字：Host Grotesk（variable font，一個檔案包含所有粗細）
@@ -36,6 +38,8 @@ try {
     theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
   d.dataset.theme = theme;
+  // 4. 套用無障礙設定（文字大小、高對比、停止動畫、連結底線、易讀模式）
+  ${A11Y_INIT}
 } catch (e) {}
 `;
 
@@ -51,8 +55,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: initScript }} />
       </head>
       <body>
+        {/* 「跳到主要內容」：平常看不到，用 Tab 鍵時第一個出現，讓鍵盤使用者跳過選單 */}
+        <a className="skip-link" href="#main"><T en="Skip to main content" zh="跳到主要內容" /></a>
         <SiteHeader />
-        {children}
+        {/* tabIndex={-1}：讓「跳到主要內容」可以把焦點移到這裡 */}
+        <div id="main" tabIndex={-1}>{children}</div>
         <SiteFooter />
         {/* 網站小寵物：要讀目前網址，所以包在 Suspense 裡；等待時先不顯示 */}
         <Suspense fallback={null}>

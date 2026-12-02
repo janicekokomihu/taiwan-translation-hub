@@ -141,6 +141,10 @@ nav.full{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px 
 nav.full ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:2px}
 nav.full a{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:9999px;text-decoration:none;color:var(--ink-2);font-weight:500;white-space:nowrap;transition:color .15s ease,background-color .15s ease}
 nav.full a small{font-size:13px;color:var(--muted);margin-left:4px;font-weight:400}
+/* 選單項目多：一般筆電寬度先收起旁邊的小字；真的放不下時可以左右滑動，不會被切掉 */
+nav.full{overflow-x:auto;scrollbar-width:none}
+nav.full::-webkit-scrollbar{display:none}
+@media (max-width:1440px){nav.full a small{display:none}nav.full a{padding:0 12px}}
 nav.full a:hover{color:var(--ink);background:var(--tile)}
 nav.full a[aria-current="page"]{background:var(--selected);color:var(--on-selected)}
 nav.full a[aria-current="page"] small{color:inherit;opacity:.7}
@@ -448,8 +452,8 @@ td.hl{color:var(--ink);font-weight:500}
 .segmented legend{float:left;width:100px;padding:0;margin-right:8px;font-weight:500;font-size:15px}
 .seg-option{position:relative;cursor:pointer}
 .seg-option input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.seg-option span{display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:9999px;border:1px solid var(--hair);background:var(--raised);font-size:15px;font-weight:500;transition:background-color .15s ease,border-color .15s ease}
-.seg-option:hover span{border-color:var(--ink-2)}
+.seg-option > span{display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:9999px;border:1px solid var(--hair);background:var(--raised);font-size:15px;font-weight:500;transition:background-color .15s ease,border-color .15s ease}
+.seg-option:hover > span{border-color:var(--ink-2)}
 .seg-option input:checked + span{background:var(--selected);color:var(--on-selected);border-color:transparent}
 .seg-option input:focus-visible + span{outline:2px solid var(--focus);outline-offset:2px}
 
@@ -1015,7 +1019,7 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
 .composer-body.short{min-height:90px}
 .place-picker{display:grid;gap:10px}
 .place-group{display:grid;gap:6px}
-.seg-option.small span{height:32px;padding:0 12px;font-size:14px}
+.seg-option.small > span{height:32px;padding:0 12px;font-size:14px}
 
 @media (max-width:820px){
   .album-toolbar{flex-direction:column;align-items:stretch}
@@ -1278,3 +1282,130 @@ html[lang="ko"]{--font-cjk:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",
   .pet[data-lift]{bottom:80px}
 }
 @media print{.pet,.pet-return{display:none}}
+
+/* ═══════════ 無障礙（a11y）═══════════ */
+
+/* 跳到主要內容：平常移出畫面外，用 Tab 鍵聚焦時才出現在左上角 */
+.skip-link{position:absolute;left:16px;top:-80px;z-index:100;padding:10px 18px;border-radius:9999px;background:var(--action);color:var(--on-action);font-weight:600;text-decoration:none;transition:top .15s ease}
+.skip-link:focus{top:12px}
+#main:focus{outline:none}
+
+/* 頁首按鈕：手機上空間小，◐ 收進無障礙選單裡（選單有主題設定） */
+.hide-narrow-theme{display:contents}
+@media (max-width:600px){.hide-narrow-theme{display:none}}
+.a11y-btn svg{display:block}
+
+/* 選單面板：瀏覽器原生 popover，打開時顯示在頁首下方 */
+.a11y-panel{position:fixed;inset:76px 16px auto auto;margin:0;width:min(340px,calc(100vw - 32px));max-height:calc(100vh - 96px);overflow:auto;padding:18px;border:1px solid var(--tile-border);border-radius:20px;background:var(--raised);color:var(--ink);box-shadow:0 24px 50px -20px rgba(0,0,0,.35)}
+.a11y-panel:popover-open{display:grid;gap:16px}
+.a11y-panel::backdrop{background:transparent}
+.a11y-head{display:flex;align-items:center;justify-content:space-between}
+.a11y-head h2{font-size:20px}
+.a11y-panel fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.a11y-panel legend{width:100%;margin-bottom:8px;font-weight:600;font-size:14px;color:var(--ink-2)}
+/* 文字大小：三個由小到大的「A」 */
+.a11y-size{position:relative;flex:1;cursor:pointer}
+.a11y-size input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.a11y-size span[aria-hidden]{display:grid;place-items:center;height:46px;border:1px solid var(--hair);border-radius:12px;background:var(--ground);font-family:var(--font-display),sans-serif;font-weight:600}
+.a11y-size.s0 span[aria-hidden]{font-size:15px} .a11y-size.s1 span[aria-hidden]{font-size:20px} .a11y-size.s2 span[aria-hidden]{font-size:26px}
+.a11y-size input:checked + span{background:var(--selected);color:var(--on-selected);border-color:transparent}
+.a11y-size input:focus-visible + span{outline:2px solid var(--focus);outline-offset:2px}
+/* 開關 */
+.a11y-toggles{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.a11y-switch{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:0;border-radius:12px;background:none;color:inherit;text-align:left;cursor:pointer}
+.a11y-switch:hover{background:var(--tile)}
+.a11y-switch-text{display:grid;gap:2px}
+.a11y-switch-text b{font-weight:600;font-size:15px}
+.a11y-switch-text small{font-size:13px;color:var(--muted)}
+.a11y-track{flex:none;width:44px;height:26px;padding:3px;border-radius:9999px;background:var(--hair);transition:background-color .15s ease}
+.a11y-thumb{display:block;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s ease}
+.a11y-switch[aria-checked="true"] .a11y-track{background:var(--ok)}
+.a11y-switch[aria-checked="true"] .a11y-thumb{transform:translateX(18px)}
+.a11y-read{justify-content:center;width:100%}
+.a11y-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;padding-top:12px;border-top:1px solid var(--hair)}
+.a11y-foot .text-link{border:0;background:none;padding:0;cursor:pointer;font:inherit;font-weight:600}
+
+/* ── 1. 文字大小：整頁等比例放大（和瀏覽器的放大一樣，版面會重新排列，不會被切掉） ── */
+:root[data-text="lg"] body{zoom:1.15}
+:root[data-text="xl"] body{zoom:1.3}
+
+/* ── 2. 高對比：次要文字改成主要文字的顏色、邊框加深、焦點框加粗 ── */
+:root[data-contrast="more"]{--ink-2:#141314;--muted:#2a2a2a;--hair:#6b6b6b;--tile-border:#6b6b6b}
+:root[data-theme="dark"][data-contrast="more"]{--ink:#ffffff;--ink-2:#f5f5f7;--muted:#e5e5ea;--hair:#a1a1a6;--tile-border:#8e8e93}
+:root[data-contrast="more"] :focus-visible{outline-width:3px}
+
+/* ── 3. 停止動畫：所有動畫與轉場一律關閉（小福也會停下來） ── */
+:root[data-motion="reduce"]{scroll-behavior:auto}
+:root[data-motion="reduce"] *,:root[data-motion="reduce"] *::before,:root[data-motion="reduce"] *::after{animation:none!important;transition:none!important}
+
+/* ── 4. 連結加底線：不只靠顏色辨識（按鈕外觀的連結除外） ── */
+:root[data-links="underline"] :is(#main,footer,.pet) a:not(.pill):not(.btn){text-decoration:underline!important;text-decoration-thickness:1.5px;text-underline-offset:3px}
+
+/* ── 5. 易讀模式：加大行距、字距、詞距（WCAG 1.4.12 文字間距建議值） ── */
+:root[data-reading="easy"] #main{line-height:1.8;letter-spacing:.04em;word-spacing:.16em}
+:root[data-reading="easy"] #main :is(p,li,dd){line-height:1.9}
+
+/* ═══════════ 如何參與、申請成為主筆、社群管理 ═══════════ */
+/* 五種參與方式 */
+.ways{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.way{position:relative;display:grid;gap:8px;align-content:start}
+.way-num{position:absolute;top:16px;right:18px;font:600 13px/1 var(--font-display),sans-serif;color:var(--muted)}
+.way-icon{font-size:26px}
+.way h3{font-size:18px}
+.way p{margin:0;color:var(--ink-2);font-size:15px}
+.way .text-link{margin-top:4px}
+.way-writer{background:var(--inverse);color:var(--on-inverse);border-color:transparent}
+.way-writer p{color:var(--on-inverse-2)}
+.way-writer .way-num{color:var(--on-inverse-2)}
+.way-writer .text-link{color:var(--on-inverse)}
+/* 成為主筆 */
+.writer-band{display:grid;gap:20px;padding:32px;border:1px solid var(--tile-border);border-radius:24px;background:var(--tile)}
+.writer-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.writer-steps li{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--raised);font-weight:500}
+.writer-steps b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--selected);color:var(--on-selected);font-size:14px}
+/* 角色階梯 */
+.role-ladder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.role-ladder .card{display:grid;gap:6px}
+.role-ladder h3{font-size:17px}
+.role-ladder p{margin:0;font-size:15px;color:var(--ink-2)}
+.git-box{display:grid;gap:10px;justify-items:start}
+.git-box h2{font-size:22px}
+.git-box p{margin:0}
+/* 申請頁 */
+.apply-wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:start}
+.apply-main{display:grid;gap:12px}
+.apply-form,.apply-done{display:grid;gap:18px}
+.apply-done h2{font-size:24px}
+.apply-done p{margin:0}
+.apply-note{margin:8px 0 0;font-style:italic}
+.apply-side{display:grid;gap:12px;position:sticky;top:24px}
+.apply-steps{margin:0;padding-left:20px;display:grid;gap:10px;font-size:15px;color:var(--ink-2)}
+.apply-steps b{color:var(--ink)}
+@media (max-width:820px){.apply-wrap{grid-template-columns:1fr}.apply-side{position:static}}
+/* 帳號頁的下一步按鈕 */
+.perm-next{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.perm-next:empty{display:none}
+/* 社群管理 */
+.admin-wrap{display:grid;gap:40px}
+.admin-section{display:grid;gap:14px}
+.admin-section h2{display:flex;align-items:center;gap:10px;font-size:26px}
+.count-badge{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 8px;border-radius:9999px;background:var(--tile);border:1px solid var(--hair);font:600 14px/1 var(--font-body),sans-serif;color:var(--ink-2)}
+.app-list{display:grid;gap:14px}
+.app-card{display:grid;gap:14px}
+.app-head{display:flex;align-items:center;gap:10px}
+.app-fields{margin:0;display:grid;grid-template-columns:150px 1fr;gap:8px 16px;font-size:15px}
+.app-fields dt{color:var(--muted);font-weight:500}
+.app-fields dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.app-sample{max-height:220px;overflow:auto;padding:10px 12px;border-radius:10px;background:var(--ground)}
+@media (max-width:600px){.app-fields{grid-template-columns:1fr}.app-fields dd{margin-bottom:6px}}
+.review-form{display:grid;gap:10px}
+.review-buttons{display:flex;gap:8px}
+.member-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.member-list li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px}
+.member-list li:hover{background:var(--tile)}
+.member-list li > a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none;font-weight:500}
+.member-list .you{font-size:12px;text-transform:uppercase;letter-spacing:var(--label-track);color:var(--muted)}
+.role-form{display:flex;align-items:center;gap:8px}
+.role-form select{height:36px;padding:0 12px;border:1px solid var(--hair);border-radius:9999px;background:var(--raised);color:var(--ink);font:500 14px/1 var(--font-body),var(--font-cjk),sans-serif}
+.role-status{min-width:20px;font-size:13px}
+.ok-text{color:var(--ok)} .err-text{color:var(--err)}

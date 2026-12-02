@@ -85,6 +85,15 @@ async function AccountContent() {
                 );
               })}
             </ul>
+            {/* 下一步：還不是主筆 → 申請；審閱者以上 → 管理頁 */}
+            <div className="perm-next">
+              {!can(user.role, "writeArticle") && (
+                <Link className="pill dark" href="/contribute/apply"><T en="Apply to become a lead author" zh="申請成為主筆" /></Link>
+              )}
+              {can(user.role, "review") && (
+                <Link className="pill line" href="/admin"><T en="Open community admin" zh="開啟社群管理" /></Link>
+              )}
+            </div>
           </div>
 
           <div className="tile account-ladder">
@@ -98,7 +107,7 @@ async function AccountContent() {
               ))}
             </ol>
             <p className="fine" style={{ marginTop: 12 }}>
-              <T en="Each role can do everything below it. Roles are assigned by subject advisors." zh="每個角色都能做下一階的所有事。角色由領域顧問指派。" />
+              <T en="Each role can do everything below it. Roles are assigned on the website by subject advisors and administrators." zh="每個角色都能做下一階的所有事。角色由領域顧問與管理員在網站上指派。" />
             </p>
           </div>
         </div>

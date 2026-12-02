@@ -5,6 +5,7 @@ import NavLinks from "./NavLinks";
 import NavList from "./NavList";
 import LangToggle from "./LangToggle";
 import ThemeToggle from "./ThemeToggle";
+import A11yMenu from "./A11yMenu";
 import AuthLink from "./AuthLink";
 
 /** 頁首：上排品牌＋操作按鈕，下排滿版的主選單 */
@@ -19,7 +20,8 @@ export default function SiteHeader() {
           <span lang="zh-Hant-TW" data-t="zh-Hant-TW">臺灣轉譯站 <small>Taiwan Translation Hub</small></span>
         </Link>
         <div className="actions">
-          <ThemeToggle />
+          <A11yMenu />
+          <span className="hide-narrow-theme"><ThemeToggle /></span>
           <LangToggle />
           {/* Suspense：查登入狀態的這一小塊稍後補上，其他部分先顯示 */}
           <Suspense fallback={<span className="pill line auth-placeholder" aria-hidden="true" />}>

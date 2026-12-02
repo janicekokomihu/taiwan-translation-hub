@@ -103,7 +103,7 @@ async function Studio({ searchParams }: { searchParams: PageProps<"/write">["sea
           </p>
           <div className="actions" style={{ justifyContent: "center" }}>
             <Link className="pill dark" href="/write?type=fact"><T en="Share a fun fact instead" zh="改分享 Fun Fact" /></Link>
-            <Link className="pill line" href="/contribute"><T en="How to become a lead author" zh="如何成為主筆" /></Link>
+            <Link className="pill line" href="/contribute/apply"><T en="Apply to become a lead author" zh="申請成為主筆" /></Link>
           </div>
         </div>
       )}

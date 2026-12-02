@@ -58,6 +58,13 @@ for (const file of walk(join(ROOT, "src"))) {
   for (const m of src.matchAll(new RegExp(String.raw`\ben([A-Z]\w*):\s*${STR},\s*zh\1:\s*${STR}`, "g"))) add(unescape(m[2]), unescape(m[3]));
 }
 
+// { hintEn: "…", hintZh: "…" }：前面同一個字首、結尾是 En／Zh
+for (const file of walk(join(ROOT, "src"))) {
+  if (file.includes("/i18n/")) continue;
+  const src = readFileSync(file, "utf8");
+  for (const m of src.matchAll(new RegExp(String.raw`\b([a-z]\w*)En:\s*${STR},\s*\1Zh:\s*${STR}`, "g"))) add(unescape(m[2]), unescape(m[3]));
+}
+
 // 縣市：完整英文名＋地圖上用的短名（Taipei City → Taipei；重複時保留全名，例如 Hsinchu City／Hsinchu County）
 const placesSrc = readFileSync(join(ROOT, "src/content/places.ts"), "utf8");
 const places = [...placesSrc.matchAll(/p\("[A-Z]",\s*"[a-z-]+",\s*"([^"]+)",\s*"([^"]+)"/g)].map((m) => ({ zh: m[1], en: m[2] }));

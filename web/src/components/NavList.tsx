@@ -21,7 +21,13 @@ const groups: { key: string; set?: [en: string, zh: string]; items: NavItem[] }[
       { href: "/fun-facts", en: "Fun Facts", zh: "趣聞" },
     ],
   },
-  { key: "about", items: [{ href: "/about", en: "About", zh: "關於" }] },
+  {
+    key: "about",
+    items: [
+      { href: "/contribute", en: "Contribute", zh: "參與共編" },
+      { href: "/about", en: "About", zh: "關於" },
+    ],
+  },
 ];
 
 /**
