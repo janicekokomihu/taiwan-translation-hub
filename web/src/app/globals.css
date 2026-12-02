@@ -765,27 +765,34 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
 .explore-layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;align-items:start}
 .map-tile{display:grid;gap:12px;padding:28px}
 .map-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
-.map-legend{display:inline-flex;align-items:center;gap:6px;font-size:13px}
-.map-legend .sw{width:14px;height:14px;border-radius:4px;border:1px solid var(--hair)}
 .map-credit{text-align:right}
 
-/* 地圖顏色：內容越多越深（只用明暗，不加新的色相） */
-:root{--map-0:#e9e8ea;--map-1:#c9c7cb;--map-2:#8e8b91;--map-3:#3f3c41;--map-stroke:#fcfcfd;--map-sel:#111113}
-:root[data-theme="dark"]{--map-0:#2c2c2e;--map-1:#48484a;--map-2:#7c7c80;--map-3:#c7c7cc;--map-stroke:#1c1c1e;--map-sel:#0a84ff}
-.sw.lv0{background:var(--map-0)} .sw.lv1{background:var(--map-1)} .sw.lv2{background:var(--map-2)} .sw.lv3{background:var(--map-3)}
+/* 地圖顏色：依「區域」分五色。--r-fill 是地圖底色，--r-strong 是選取／圓點用的深色，--r-on 是深色上的文字顏色
+   選取狀態的白字（淺色模式）與黑字（深色模式）都檢查過對比，符合 WCAG AA */
+:root{--map-stroke:#fcfcfd;--r-on:#ffffff}
+:root[data-theme="dark"]{--map-stroke:#1c1c1e;--r-on:#000000}
+.r-north  {--r-fill:#bcd3ee;--r-strong:#2f6db5}
+.r-central{--r-fill:#c4e0b8;--r-strong:#3d7a2e}
+.r-south  {--r-fill:#f5cfa0;--r-strong:#a1561a}
+.r-east   {--r-fill:#a9dcd7;--r-strong:#1f7a73}
+.r-islands{--r-fill:#dcc6ec;--r-strong:#7b4fa3}
+:root[data-theme="dark"] .r-north  {--r-fill:#34506f;--r-strong:#6ea8ec}
+:root[data-theme="dark"] .r-central{--r-fill:#3c5a35;--r-strong:#7cc46a}
+:root[data-theme="dark"] .r-south  {--r-fill:#6e4c28;--r-strong:#f0a35a}
+:root[data-theme="dark"] .r-east   {--r-fill:#285a57;--r-strong:#5cc9bf}
+:root[data-theme="dark"] .r-islands{--r-fill:#523f66;--r-strong:#b88be0}
 
 .taiwan-map{width:100%;height:auto;max-height:78vh;display:block;margin:0 auto}
 .taiwan-map .county path{stroke:var(--map-stroke);stroke-width:1.2;stroke-linejoin:round;transition:fill .15s ease;cursor:pointer}
-.taiwan-map .lv0 path{fill:var(--map-0)} .taiwan-map .lv1 path{fill:var(--map-1)}
-.taiwan-map .lv2 path{fill:var(--map-2)} .taiwan-map .lv3 path{fill:var(--map-3)}
-.taiwan-map .county:hover path{fill:var(--ink-2)}
+.taiwan-map .county path{fill:var(--r-fill)}
+.taiwan-map .county:hover path{fill:color-mix(in srgb,var(--r-fill),var(--r-strong) 45%)}
 .taiwan-map .county:focus-visible{outline:none}
 .taiwan-map .county:focus-visible path{stroke:var(--focus);stroke-width:3}
-.taiwan-map .county[aria-current="true"] path{fill:var(--map-sel);stroke:var(--map-sel)}
+.taiwan-map .county[aria-current="true"] path{fill:var(--r-strong);stroke:var(--ink);stroke-width:2}
 .inset-frame{fill:none;stroke:var(--hair);stroke-dasharray:4 4}
 /* 小框裡的島很小：邊線加粗、用同色描邊，讓小島也看得到 */
-.taiwan-map .inset .county path{stroke:var(--map-2);stroke-width:2.5}
-.taiwan-map .inset .county[aria-current="true"] path{stroke:var(--map-sel)}
+.taiwan-map .inset .county path{stroke:var(--r-strong);stroke-width:2.5}
+.taiwan-map .inset .county[aria-current="true"] path{stroke:var(--ink)}
 .inset-label{font-size:12px;fill:var(--muted);font-family:var(--font-body),var(--font-cjk),sans-serif}
 
 .explore-side{display:grid;gap:16px;position:sticky;top:24px}
@@ -810,12 +817,19 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
 .highlights{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--ink)}
 .highlights li::marker{color:var(--muted)}
 
-.region-list{display:grid;gap:14px}
-.region-list ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.region-list a{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:9999px;border:1px solid var(--hair);background:var(--raised);text-decoration:none;font-size:14px;color:var(--ink-2)}
-.region-list a:hover{border-color:var(--ink-2);color:var(--ink)}
-.region-list a[aria-current="true"]{background:var(--selected);color:var(--on-selected);border-color:transparent}
-.region-list .count{font-size:11px;padding:0 6px;border-radius:9999px;background:var(--tile);color:var(--ink-2)}
+/* 最上方的區域列：五欄，每欄一個區域；窄螢幕自動換行 */
+.region-bar{display:grid;gap:14px;margin-bottom:16px;padding:22px 28px}
+.region-bar-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.region-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px 20px}
+.region-col{display:grid;gap:8px;align-content:start}
+.region-name{display:flex;align-items:center;gap:8px;margin:0;font:600 15px/1.2 var(--font-display),var(--font-cjk),sans-serif;color:var(--ink)}
+.region-dot{width:12px;height:12px;border-radius:50%;background:var(--r-strong);flex:none}
+.region-col ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.region-col a{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:9999px;border:1px solid color-mix(in srgb,var(--r-strong) 35%,var(--hair));background:color-mix(in srgb,var(--r-fill) 40%,var(--raised));text-decoration:none;font-size:14px;color:var(--ink)}
+.region-col a:hover{background:var(--r-fill);border-color:var(--r-strong)}
+.region-col a[aria-current="true"]{background:var(--r-strong);color:var(--r-on);border-color:transparent;font-weight:600}
+.region-col .count{font-size:11px;padding:0 6px;border-radius:9999px;background:var(--raised);color:var(--ink-2)}
+.region-col a[aria-current="true"] .count{background:color-mix(in srgb,var(--r-on) 25%,transparent);color:inherit}
 
 @media (max-width:1000px){
   .explore-layout{grid-template-columns:1fr}
@@ -824,6 +838,7 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
 }
 @media (max-width:820px){
   .map-tile{padding:20px 16px}
+  .region-bar{padding:18px 16px}
 }
 
 /* ═══════════ 首頁：入境大廳與兩條通道（靈感：機場指示系統）═══════════ */
@@ -1183,3 +1198,69 @@ html[lang="zh-Hant-TW"] body [lang="en"]{display:none}
   html{scroll-behavior:auto}
   .layer-rows .go-arrow{transition:none}
 }
+
+/* ---------- 網站小寵物「小福」：固定在右下角，依頁面給提示 ---------- */
+:root{--fur:#231f20;--fur-line:transparent;--pet-v:#f7f2e8;--pet-muzzle:#d9b48c;--pet-ear:#4a3f3f}
+:root[data-theme="dark"]{--fur:#2a2526;--fur-line:#5a5456;--pet-v:#f5f0e6;--pet-muzzle:#caa47c;--pet-ear:#5a4c4c}
+.pet{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+.pet[data-lift]{bottom:84px} /* 寫文章頁：站在「發佈」列上方 */
+.pet > *{pointer-events:auto}
+.pet-bear{width:88px;height:97px;padding:0;border:0;background:none;cursor:pointer;border-radius:20px;-webkit-tap-highlight-color:transparent}
+.pet-bear:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.pet-svg{width:100%;height:100%;display:block;overflow:visible}
+.pet-svg .fur{fill:var(--fur);stroke:var(--fur-line);stroke-width:1.2}
+.pet-v{fill:var(--pet-v)}
+.pet-ear{fill:var(--pet-ear)}
+.pet-eye-white{fill:#fff}
+.pet-pupil{fill:#111}
+.pet-spark{fill:#fff}
+.pet-blush{fill:#f4a3a8;opacity:.75}
+.pet-muzzle{fill:var(--pet-muzzle)}
+.pet-nose{fill:#1a1617}
+.pet-mouth{fill:none;stroke:#1a1617;stroke-width:1.8;stroke-linecap:round}
+.pet-shadow{fill:#000;opacity:.14}
+:root[data-theme="dark"] .pet-shadow{fill:#fff;opacity:.08}
+
+/* 對話泡泡 */
+.pet-bubble{position:relative;width:min(300px,calc(100vw - 32px));padding:14px 16px 12px;border:1px solid var(--tile-border);border-radius:20px;background:var(--raised);color:var(--ink);box-shadow:0 18px 40px -16px rgba(0,0,0,.3);display:grid;gap:10px;transform-origin:bottom right}
+.pet-bubble[hidden]{display:none}
+.pet-bubble::after{content:"";position:absolute;right:36px;bottom:-7px;width:12px;height:12px;background:var(--raised);border-right:1px solid var(--tile-border);border-bottom:1px solid var(--tile-border);transform:rotate(45deg)}
+.pet-head{display:flex;align-items:center;gap:8px;font-size:14px}
+.pet-head strong{font:600 15px/1 var(--font-display),var(--font-cjk),sans-serif}
+.pet-count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pet-x{margin-left:auto;width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--tile);color:var(--ink-2);font-size:18px;line-height:1;cursor:pointer}
+.pet-x:hover{color:var(--ink)}
+.pet-tip{margin:0;font-size:15px;line-height:1.55;color:var(--ink-2)}
+.pet-actions{display:flex;flex-wrap:wrap;gap:8px}
+.pet-cta,.pet-next{display:inline-flex;align-items:center;gap:4px;padding:7px 14px;border-radius:9999px;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer}
+.pet-cta{background:var(--action);color:var(--on-action);border:1px solid var(--action)}
+.pet-next{background:transparent;color:var(--ink);border:1px solid var(--hair)}
+.pet-next:hover{background:var(--tile)}
+.pet-rest{justify-self:start;padding:0;border:0;background:none;color:var(--muted);font-size:12.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pet-rest:hover{color:var(--ink)}
+
+/* 休息中：只留一個小腳印，點了叫小福回來 */
+.pet-return{position:fixed;right:16px;bottom:16px;z-index:50;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--tile-border);border-radius:50%;background:var(--raised);font-size:20px;cursor:pointer;box-shadow:0 8px 24px -12px rgba(0,0,0,.3);opacity:.8}
+.pet-return:hover{opacity:1}
+
+/* 動畫：呼吸、眨眼、換頁時跳一下、打開泡泡時揮手（「減少動態效果」的使用者不播放） */
+@keyframes pet-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes pet-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes pet-hop{0%{transform:translateY(0)}30%{transform:translateY(-14px) rotate(-4deg)}55%{transform:translateY(0)}70%{transform:translateY(-5px)}100%{transform:translateY(0)}}
+@keyframes pet-wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-22deg)}75%{transform:rotate(14deg)}}
+@keyframes pet-pop{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: no-preference){
+  .pet-bear{animation:pet-hop .7s ease-out .3s both}
+  .pet-body{animation:pet-breathe 3.2s ease-in-out infinite}
+  .pet-eyes{transform-box:fill-box;transform-origin:center;animation:pet-blink 5s infinite}
+  .pet-arm{transform-box:fill-box;transform-origin:20% 90%}
+  .pet[data-open="true"] .pet-arm{animation:pet-wave 1s ease-in-out 2}
+  .pet-bear:hover .pet-arm{animation:pet-wave 1s ease-in-out}
+  .pet-bubble:not([hidden]){animation:pet-pop .22s ease-out}
+}
+@media (max-width:600px){
+  .pet-bear{width:64px;height:70px}
+  .pet{right:12px;bottom:12px}
+  .pet[data-lift]{bottom:80px}
+}
+@media print{.pet,.pet-return{display:none}}

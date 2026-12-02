@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Host_Grotesk, Instrument_Sans, Noto_Sans_TC } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import WebPet from "@/components/pet/WebPet";
 import "./globals.css";
 
 // 標題字：Host Grotesk（variable font，一個檔案包含所有粗細）
@@ -52,6 +54,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         {children}
         <SiteFooter />
+        {/* 網站小寵物：要讀目前網址，所以包在 Suspense 裡；等待時先不顯示 */}
+        <Suspense fallback={null}>
+          <WebPet />
+        </Suspense>
       </body>
     </html>
   );

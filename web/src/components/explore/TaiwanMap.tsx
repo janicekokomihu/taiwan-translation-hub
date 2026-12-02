@@ -2,14 +2,10 @@ import Link from "next/link";
 import { INSETS, MAIN_SHAPES, MAP_H, MAP_W, type MapShape } from "@/lib/taiwan-map";
 import { PLACE_BY_ID } from "@/content/places";
 
-/** 依內容數量分 4 級深淺：0 篇、1 篇、2–4 篇、5 篇以上 */
-function level(n: number) {
-  return n === 0 ? 0 : n === 1 ? 1 : n < 5 ? 2 : 3;
-}
-
 /**
  * 可以點的臺灣地圖。每個縣市都是一個連結（/explore?place=…），
  * 所以不需要額外的 JavaScript，鍵盤也能用 Tab 逐一選到，網址還能直接分享。
+ * 每個縣市依所屬區域（北、中、南、東、金馬）塗上不同顏色。
  */
 export default function TaiwanMap({ selectedId, counts }: { selectedId: string | null; counts: Map<string, number> }) {
   const shape = (s: MapShape) => {
@@ -24,7 +20,7 @@ export default function TaiwanMap({ selectedId, counts }: { selectedId: string |
         scroll={false} // 換縣市時不要跳回頁面頂端
         aria-label={label}
         aria-current={selectedId === s.id ? "true" : undefined}
-        className={`county lv${level(n)}`}
+        className={`county r-${place.region}`} // 依區域上色（顏色定義在 globals.css 的 .r-north 等）
       >
         <title>{label}</title>
         <path d={s.d} />

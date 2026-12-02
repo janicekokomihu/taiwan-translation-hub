@@ -35,20 +35,43 @@ async function Explorer({ searchParams }: { searchParams: PageProps<"/explore">[
   const counts = await getPlaceCounts();
 
   return (
+    <>
+      {/* 最上方：五大區域與所屬縣市。顏色和地圖一致，同時當作地圖的圖例 */}
+      <nav className="tile region-bar" aria-label="Regions and counties">
+        <div className="region-bar-head">
+          <span className="label"><T en="Regions & counties · 22 in total" zh="區域與縣市・共 22 個" /></span>
+          {place && (
+            <Link className="text-link" href="/explore" scroll={false}><T en="Clear selection" zh="取消選擇" /></Link>
+          )}
+        </div>
+        <div className="region-cols">
+          {REGION_ORDER.map((r) => (
+            <div key={r} className={`region-col r-${r}`}>
+              <h2 className="region-name">
+                <span className="region-dot" aria-hidden="true" />
+                <T en={REGION_LABELS[r][0]} zh={REGION_LABELS[r][1]} />
+              </h2>
+              <ul>
+                {PLACES.filter((pl) => pl.region === r).map((pl) => (
+                  <li key={pl.id}>
+                    <Link href={`/explore?place=${pl.slug}`} scroll={false} aria-current={place?.id === pl.id ? "true" : undefined}>
+                      <T en={shortEn(pl)} zh={pl.zh} />
+                      {(counts.get(pl.id) ?? 0) > 0 && <span className="count">{counts.get(pl.id)}</span>}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </nav>
+
     <div className="explore-layout">
       <section className="tile map-tile" aria-labelledby="map-title">
         <div className="map-head">
           <div>
             <span className="label"><T en="Discover" zh="探索" /></span>
             <h1 id="map-title" className="fy-title"><T en="Explore Taiwan by place" zh="從地圖探索臺灣" /></h1>
-          </div>
-          {/* 圖例：顏色越深，相關內容越多 */}
-          <div className="map-legend" aria-label="Legend">
-            <span className="muted"><T en="Posts" zh="貼文數" /></span>
-            <span className="sw lv0" /><span className="fine">0</span>
-            <span className="sw lv1" /><span className="fine">1</span>
-            <span className="sw lv2" /><span className="fine">2–4</span>
-            <span className="sw lv3" /><span className="fine">5+</span>
           </div>
         </div>
         <TaiwanMap selectedId={place?.id ?? null} counts={counts} />
@@ -64,7 +87,7 @@ async function Explorer({ searchParams }: { searchParams: PageProps<"/explore">[
           <div className="tile place-panel">
             <span className="label"><T en="Pick a place" zh="選一個地方" /></span>
             <h2><T en="Where do you want to go?" zh="想去哪裡看看？" /></h2>
-            <p className="muted"><T en="Tap a county or city on the map, or choose from the list." zh="點地圖上的縣市，或從下面的清單挑選。" /></p>
+            <p className="muted"><T en="Tap a county or city on the map, or choose from the list above." zh="點地圖上的縣市，或從上方的清單挑選。" /></p>
             {/* 臺灣怎麼分區：三種行政區的意思 */}
             <div className="place-section">
               <span className="label"><T en="How Taiwan is divided · 22 in total" zh="臺灣怎麼分區・共 22 個" /></span>
@@ -83,26 +106,9 @@ async function Explorer({ searchParams }: { searchParams: PageProps<"/explore">[
           </div>
         )}
 
-        {/* 依區域分組的清單：小縣市在地圖上不好點，清單也方便鍵盤與螢幕閱讀器使用 */}
-        <nav className="tile region-list" aria-label="All places">
-          {REGION_ORDER.map((r) => (
-            <div key={r}>
-              <span className="label"><T en={REGION_LABELS[r][0]} zh={REGION_LABELS[r][1]} /></span>
-              <ul>
-                {PLACES.filter((pl) => pl.region === r).map((pl) => (
-                  <li key={pl.id}>
-                    <Link href={`/explore?place=${pl.slug}`} scroll={false} aria-current={place?.id === pl.id ? "true" : undefined}>
-                      <T en={shortEn(pl)} zh={pl.zh} />
-                      {(counts.get(pl.id) ?? 0) > 0 && <span className="count">{counts.get(pl.id)}</span>}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </nav>
       </aside>
     </div>
+    </>
   );
 }
 
