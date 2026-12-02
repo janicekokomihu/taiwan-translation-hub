@@ -40,7 +40,7 @@ export type Result<T> = { ok: true; data: T } | { ok: false; needsMigration: boo
 const FACT_SELECT = `
   id, title, body, tags, status, source_url, image_path, image_alt, created_at, author_id,
   category:categories ( slug, name_en, name_zh, emoji ),
-  author:profiles ( id, display_name, avatar_path ),
+  author:profiles!fun_facts_author_id_fkey ( id, display_name, avatar_path ),
   likes ( count ),
   replies ( count )
 `;
@@ -131,7 +131,7 @@ export async function getFact(id: number, userId: string | null): Promise<Result
 
   const { data: replyRows } = await supabase
     .from("replies")
-    .select("id, body, created_at, author:profiles ( id, display_name, avatar_path )")
+    .select("id, body, created_at, author:profiles!replies_author_id_fkey ( id, display_name, avatar_path )")
     .eq("fun_fact_id", id)
     .order("created_at")
     .returns<{ id: number; body: string; created_at: string; author: Row["author"] }[]>();

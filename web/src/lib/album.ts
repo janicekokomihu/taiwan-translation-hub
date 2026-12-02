@@ -18,7 +18,7 @@ export type Photo = {
 
 export type Result<T> = { ok: true; data: T } | { ok: false; needsMigration: boolean };
 
-const SELECT = "id, path, width, height, title, caption, alt, place_slug, taken_on, created_at, author:profiles ( id, display_name, avatar_path )";
+const SELECT = "id, path, width, height, title, caption, alt, place_slug, taken_on, created_at, author:profiles!photos_author_id_fkey ( id, display_name, avatar_path )";
 
 type Row = {
   id: number; path: string; width: number; height: number; title: string; caption: string | null; alt: string;

@@ -35,7 +35,7 @@ export type Result<T> = { ok: true; data: T } | { ok: false; needsMigration: boo
 const SELECT = `
   id, title, stance, body, tags, sources, created_at,
   category:categories ( slug, name_en, name_zh, emoji ),
-  author:profiles ( id, display_name, avatar_path, role ),
+  author:profiles!articles_author_id_fkey ( id, display_name, avatar_path, role ),
   images:article_images ( path, alt, position ),
   article_likes ( count ),
   article_comments ( count )
@@ -110,7 +110,7 @@ export async function getArticle(id: number, userId: string | null): Promise<Res
 
   const { data: rows } = await supabase
     .from("article_comments")
-    .select("id, body, created_at, author:profiles ( id, display_name, avatar_path )")
+    .select("id, body, created_at, author:profiles!article_comments_author_id_fkey ( id, display_name, avatar_path )")
     .eq("article_id", id)
     .order("created_at")
     .returns<{ id: number; body: string; created_at: string; author: Row["author"] }[]>();
